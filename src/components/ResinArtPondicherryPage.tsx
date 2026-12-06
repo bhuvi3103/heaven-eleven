@@ -42,6 +42,11 @@ const faqs = [
       'Prices depend on the design and customisation requested. Select a product and contact Heaven Eleven through WhatsApp for a quotation.',
   },
   {
+    question: 'What types of customised resin gifts are available?',
+    answer:
+      'Explore pressed-floral resin chains, alphabet keychains, preserved-flower photo frames, couple photo resin plaques and decorative resin art. Contact Heaven Eleven to confirm availability and personalisation options.',
+  },
+  {
     question: 'Can I order resin gifts online?',
     answer:
       'Yes. Heaven Eleven is an online customised gifting brand. You can browse the catalogue, discuss your requirements through WhatsApp and arrange courier delivery.',
@@ -96,11 +101,10 @@ export function ResinArtPondicherryPage({
             </h1>
 
             <p className="text-base sm:text-lg text-[#765B60] leading-relaxed">
-              Discover personalised resin creations from Heaven Eleven, an online
-              customised gifting brand based in Pondicherry. Explore resin art,
-              pressed-floral chains, personalised keychains and photo frames.
-              Find a thoughtful design or enquire about creating something
-              personal to you.
+              Looking for customised resin gifts in Pondicherry? Explore Heaven Eleven’s
+              handmade resin art, pressed-flower jewellery, alphabet keychains,
+              personalised photo frames and keepsakes. Browse the designs online
+              and contact us to discuss your gifting requirements.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -134,9 +138,10 @@ export function ResinArtPondicherryPage({
               Resin Creations by Heaven Eleven
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#765B60] leading-relaxed">
-              From ocean-inspired decor to delicate pressed-floral keepsakes,
-              explore our current resin designs. Each product can be discussed
-              individually for availability and personalisation.
+              Discover ocean-wave seashell art, botanical resin decor, pressed-rose
+              pendants, floral alphabet keychains and preserved-flower photo frames.
+              Explore our current product collection and enquire about availability
+              and personalisation options.
             </p>
           </div>
 
@@ -163,11 +168,12 @@ export function ResinArtPondicherryPage({
               Find a Resin Gift That Holds a Memory
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#765B60] leading-relaxed">
-              Resin art can turn meaningful details into keepsakes. Explore
-              pressed-floral designs, personalised alphabet keychains, decorative
-              frames and statement resin art. Whether you are choosing a birthday
-              gift, anniversary keepsake or a special piece for your home, share
-              your idea with Heaven Eleven and enquire about a custom creation.
+              Explore personalised resin gifts for birthdays, anniversaries and
+              meaningful celebrations. Our collection includes pressed-floral resin
+              chains, alphabet keychains, preserved-rose photo frames, couple photo
+              and floral resin plaques, and decorative ocean-inspired and botanical
+              resin art. Contact Heaven Eleven to discuss available designs and
+              customisation possibilities.
             </p>
           </div>
 
@@ -209,9 +215,10 @@ export function ResinArtPondicherryPage({
           </h2>
           <div className="mt-5 space-y-4 text-sm sm:text-base text-[#765B60] leading-relaxed">
             <p>
-              Heaven Eleven makes it easy to explore and enquire about customised
-              resin gifts online. Browse the available creations, choose a
-              design and contact us through WhatsApp with your requirements.
+              Heaven Eleven is an online customised gifting brand offering resin
+              creations for customers in Pondicherry. Browse the products on our
+              website, select a design and send your enquiry through WhatsApp.
+              You can discuss product details and personalisation online.
             </p>
             <p>
               Share any preferred names, initials, colours, photographs or
@@ -219,9 +226,9 @@ export function ResinArtPondicherryPage({
               be confirmed during your enquiry.
             </p>
             <p>
-              Based in Pondicherry, Heaven Eleven accepts orders for delivery
-              within Pondicherry. Courier and delivery arrangements can be
-              discussed when placing your order.
+              Heaven Eleven accepts online orders for delivery within Pondicherry.
+              Contact us to discuss your selected product, order requirements and
+              suitable delivery arrangements.
             </p>
           </div>
 
