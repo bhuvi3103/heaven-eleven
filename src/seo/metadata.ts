@@ -94,6 +94,10 @@ function buildOrganizationSchema(): Record<string, unknown> {
     url: `${BRAND_CONFIG.siteUrl}/`,
     logo: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
     description: BRAND_CONFIG.seoDescription,
+    founder: {
+      '@type': 'Person',
+      name: 'Janani',
+    },
     sameAs: [BRAND_CONFIG.instagramUrl],
     contactPoint: {
       '@type': 'ContactPoint',

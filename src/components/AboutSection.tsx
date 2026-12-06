@@ -53,7 +53,7 @@ export function AboutSection() {
 
             <div className="space-y-4 text-base text-[#765B60] leading-relaxed">
               <p>
-                Heaven Eleven is an online customised gifting brand managed by Janani, dedicated to
+                Heaven Eleven is a Pondicherry-based online customised gifting brand founded by Janani, dedicated to
                 turning cherished moments into lasting keepsakes. Explore personalised gifts,
                 resin frames, botanical resin chains, alphabet keychains, chocolate bouquets,
                 and Polaroid arrangements, thoughtfully created for special occasions.

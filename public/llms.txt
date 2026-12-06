@@ -1,6 +1,6 @@
 # Heaven Eleven
 
-> Heaven Eleven is an online customised gifting platform managed by Janani, offering personalised gifts, handmade creations, resin art and bouquets.
+> Heaven Eleven is a Pondicherry-based online customised gifting brand founded by Janani, offering personalised gifts, handmade creations, resin art and bouquets.
 
 ## Official Website
 
@@ -9,7 +9,7 @@ https://www.heaveneleven.in/
 ## About the Business
 
 Heaven Eleven is an online-only customised gifting business.
-The business is managed by Janani.
+Heaven Eleven was founded by Janani.
 
 Customers can explore personalised gifting products and submit
 enquiries online. Orders are coordinated online and delivered
@@ -46,8 +46,8 @@ Orders are handled online, with courier delivery.
 ## Business Identity
 
 Business name: Heaven Eleven
-Business category: Online customised gifting platform
-Management: Janani
+Business category: Online customised gifting brand
+Founder: Janani
 Business model: Online-only
 Official website: https://www.heaveneleven.in/
 
