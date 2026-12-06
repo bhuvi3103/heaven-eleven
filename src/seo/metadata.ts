@@ -14,6 +14,7 @@ import {
 export type ResolvedRoute =
   | { type: 'home'; pathname: '/' }
   | { type: 'resin-art-pondicherry'; pathname: '/resin-art-pondicherry' }
+  | { type: 'customised-gifts-pondicherry'; pathname: '/customised-gifts-pondicherry' }
   | { type: 'collection'; pathname: string; collection: CollectionInfo }
   | { type: 'product'; pathname: string; product: Product; collection: CollectionInfo }
   | { type: 'not-found'; pathname: string };
@@ -46,6 +47,13 @@ export function resolveRoute(pathname: string): ResolvedRoute {
     return {
       type: 'resin-art-pondicherry',
       pathname: '/resin-art-pondicherry',
+    };
+  }
+
+  if (normalized === '/customised-gifts-pondicherry') {
+    return {
+      type: 'customised-gifts-pondicherry',
+      pathname: '/customised-gifts-pondicherry',
     };
   }
 
@@ -195,6 +203,65 @@ export function getRouteSeo(pathname: string): RouteSeoData {
       ogType: 'website',
       ogImage: `${BRAND_CONFIG.siteUrl}/images/ocean-wave-resin-plaque.jpg`,
       ogImageAlt: 'Ocean wave and seashell resin art by Heaven Eleven',
+      jsonLd: [buildOrganizationSchema(), breadcrumbSchema, pageSchema],
+    };
+  }
+
+  if (route.type === 'customised-gifts-pondicherry') {
+    const pageUrl = `${BRAND_CONFIG.siteUrl}/customised-gifts-pondicherry`;
+
+    const breadcrumbSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${BRAND_CONFIG.siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Customised Gifts in Pondicherry',
+          item: pageUrl,
+        },
+      ],
+    };
+
+    const pageSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Customised Gifts in Pondicherry | Heaven Eleven',
+      description:
+        'Explore personalised gifts in Pondicherry, from resin keepsakes and photo frames to handmade and chocolate bouquets. Browse online and enquire via WhatsApp.',
+      url: pageUrl,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: BRAND_CONFIG.name,
+        url: `${BRAND_CONFIG.siteUrl}/`,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: PRODUCTS.length,
+        itemListElement: PRODUCTS.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.name,
+          url: `${BRAND_CONFIG.siteUrl}${getProductPath(product.id)}`,
+        })),
+      },
+    };
+
+    return {
+      title: 'Customised Gifts in Pondicherry | Heaven Eleven',
+      description:
+        'Explore personalised gifts in Pondicherry, from resin keepsakes and photo frames to handmade and chocolate bouquets. Browse online and enquire via WhatsApp.',
+      canonicalUrl: pageUrl,
+      robots: indexRobots,
+      ogType: 'website',
+      ogImage: `${BRAND_CONFIG.siteUrl}/images/couple-keepsake-resin-plaque.jpg`,
+      ogImageAlt: 'Personalised couple photo and floral resin keepsake by Heaven Eleven',
       jsonLd: [buildOrganizationSchema(), breadcrumbSchema, pageSchema],
     };
   }
