@@ -1,0 +1,410 @@
+export type ProductCategory =
+  | 'Resin Art'
+  | 'Resin Chains'
+  | 'Resin Keychains'
+  | 'Resin Frames'
+  | 'Chocolate Bouquets'
+  | 'Handmade Bouquets'
+  | 'Customised Gifts';
+
+export interface CollectionInfo {
+  id: ProductCategory;
+  name: ProductCategory;
+  subtitle: string;
+  description: string;
+  coverImage: string;
+  coverAlt: string;
+  imagePosition?: string;
+  imageScaleClass?: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  tags?: string[];
+  /**
+   * Leave `undefined` if pricing varies by customisation or is quoted via WhatsApp.
+   * Example when ready: '₹1,299'
+   */
+  price?: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
+  imageScaleClass?: string;
+  shortDescription: string;
+  fullDescription: string;
+  customisationDetails: string[];
+  specifications: {
+    label: string;
+    value: string;
+  }[];
+  featured?: boolean;
+}
+
+export const COLLECTIONS: CollectionInfo[] = [
+  {
+    id: 'Resin Art',
+    name: 'Resin Art',
+    subtitle: 'Hand-Poured Keepsakes',
+    description:
+      'Ocean-wave plaques, marbled botanical decor, and coastal shell pieces poured by hand in luminous resin.',
+    coverImage: '/images/botanical-deer-resin-art.jpg',
+    coverAlt: 'Heaven Eleven marble and gold botanical deer resin art piece',
+  },
+  {
+    id: 'Resin Chains',
+    name: 'Resin Chains',
+    subtitle: 'Wearable Botanicals',
+    description:
+      'Delicate gold-toned pendants and lockets preserving real pressed flowers and champagne gold flakes.',
+    coverImage: '/images/resin-chain-botanical.jpg',
+    coverAlt: 'Heaven Eleven oval pressed floral resin chain pendant on velvet bust',
+  },
+  {
+    id: 'Resin Keychains',
+    name: 'Resin Keychains',
+    subtitle: 'Initials & Floral Charms',
+    description:
+      'Custom alphabet initials and charm keychains filled with preserved blooms, shimmer, and gold hardware.',
+    coverImage: '/images/resin-keychain-floral.jpg',
+    coverAlt: 'Heaven Eleven custom pressed floral alphabet resin keychains',
+  },
+  {
+    id: 'Resin Frames',
+    name: 'Resin Frames',
+    subtitle: 'Framed Memories',
+    description:
+      'Preserved floral photo frames and scalloped tabletop keepsakes designed to hold your dearest memories.',
+    coverImage: '/images/resin-photo-frame.jpg',
+    coverAlt: 'Heaven Eleven clear resin photo frame with preserved blush roses and gold leaf',
+  },
+  {
+    id: 'Chocolate Bouquets',
+    name: 'Chocolate Bouquets',
+    subtitle: 'Sweet Luxury Wraps',
+    description:
+      'Hand-wrapped Ferrero Rocher and Dairy Milk chocolate bouquets styled with florals and satin ribbons.',
+    coverImage: '/images/ferrero-rocher-bouquet.jpg',
+    coverAlt: 'Heaven Eleven Ferrero Rocher chocolate bouquet with purple florals and ribbon',
+    imageScaleClass: 'scale-[1.06]',
+  },
+  {
+    id: 'Handmade Bouquets',
+    name: 'Handmade Bouquets',
+    subtitle: 'Forever Floral Stories',
+    description:
+      'Everlasting handcrafted blush rose bouquets paired with pampas accents and personalised Polaroid prints.',
+    coverImage: '/images/polaroid-floral-bouquet.jpg',
+    coverAlt: 'Heaven Eleven handmade blush floral bouquet with personalised Polaroid memories',
+  },
+  {
+    id: 'Customised Gifts',
+    name: 'Customised Gifts',
+    subtitle: 'Tailored For Milestones',
+    description:
+      'Bespoke couple plaques, custom date keepsakes, and made-to-order gifts crafted around your story.',
+    coverImage: '/images/couple-keepsake-resin-plaque.jpg',
+    coverAlt: 'Heaven Eleven customised couple photo and dried floral resin plaque',
+  },
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'couple-photo-floral-resin-plaque',
+    name: 'Customised Couple Photo & Floral Resin Plaque',
+    category: 'Customised Gifts',
+    tags: ['Anniversary', 'Wedding', 'Resin Keepsake'],
+    price: undefined,
+    image: '/images/couple-keepsake-resin-plaque.jpg',
+    imageAlt:
+      'Circular white and gold-leaf resin plaque with couple photo, dried bouquet, and personalised names and date on a wooden easel',
+    shortDescription:
+      'Hand-poured white marble resin plaque with gold-leaf edges, your photograph, a miniature dried floral bouquet, and custom names.',
+    fullDescription:
+      'Designed as a lasting centrepiece for weddings, engagements, and anniversaries. This circular resin keepsake pairs a luminous white backdrop and metallic gold-leaf rim with an embedded couple photograph, a pearl-tied miniature dried bouquet, and bespoke gold script lettering, complete with a natural wooden display easel.',
+    customisationDetails: [
+      'Custom photograph of your choice embedded in clear resin',
+      'Personalised names and special milestone date in gold script',
+      'Choice of dried floral accent palette',
+      'Includes wooden tabletop display easel',
+    ],
+    specifications: [
+      { label: 'Finish', value: 'High-gloss resin with metallic gold-leaf border' },
+      { label: 'Display', value: 'Natural wooden easel stand included' },
+      { label: 'Dimensions', value: 'Available on enquiry (customisable sizes)' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp based on customisation' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'ferrero-rocher-chocolate-bouquet',
+    name: 'Ferrero Rocher & Floral Luxury Bouquet',
+    category: 'Chocolate Bouquets',
+    tags: ['Ferrero Rocher', 'Celebration', 'Chocolate Bouquet'],
+    price: undefined,
+    image: '/images/ferrero-rocher-bouquet.jpg',
+    imageAlt:
+      'Hand-wrapped pastel bouquet arranged with Ferrero Rocher chocolates, purple baby breath florals, and a deep purple satin bow',
+    imageScaleClass: 'scale-[1.06]',
+    shortDescription:
+      'Golden Ferrero Rocher chocolates nestled inside pastel-wrapped baby’s breath florals and finished with a rich satin ribbon bow.',
+    fullDescription:
+      'An indulgent celebration bouquet pairing golden Ferrero Rocher chocolates with lush pastel baby’s breath, textured botanical accents, patterned boutique wrapping paper, and a lustrous satin bow. Ideal for birthdays, anniversaries, and romantic surprises.',
+    customisationDetails: [
+      'Custom chocolate count and bouquet sizing',
+      'Choice of blush, lavender, or champagne-toned wrapping paper',
+      'Satin ribbon colour and personalised gift tag message',
+      'Optional Polaroid photo or occasion topper',
+    ],
+    specifications: [
+      { label: 'Chocolates', value: 'Ferrero Rocher arrangement (count customisable)' },
+      { label: 'Wrapping', value: 'Multi-layer boutique paper & satin bow' },
+      { label: 'Occasions', value: 'Birthdays, anniversaries & milestone gifting' },
+      { label: 'Availability', value: 'Made fresh to order via WhatsApp' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'dairy-milk-floral-chocolate-bouquet',
+    name: 'Dairy Milk & Lavender Rose Chocolate Bouquet',
+    category: 'Chocolate Bouquets',
+    tags: ['Dairy Milk', 'Chocolate Day', 'Birthday'],
+    price: undefined,
+    image: '/images/dairy-milk-bouquet.jpg',
+    imageAlt:
+      'Lavender-wrapped chocolate bouquet featuring Dairy Milk bars, purple roses, white ruffled paper, and an ivory satin bow',
+    shortDescription:
+      'Lavender-wrapped chocolate bouquet featuring Dairy Milk bars, crafted purple roses, crisp ivory inner ruffles, and a custom occasion card.',
+    fullDescription:
+      'Thoughtfully layered with Dairy Milk chocolate bars, sculpted lavender roses, delicate baby’s breath sprigs, pleated white inner wrapping, and an ivory satin bow. Complete with a custom occasion message card tucked neatly at the crown.',
+    customisationDetails: [
+      'Choice of Dairy Milk or mixed chocolate bar assortment',
+      'Custom occasion card message (Birthday, Chocolate Day, Congratulations)',
+      'Choice of lavender, blush pink, or ivory wrap theme',
+      'Optional fairy-light gift styling on request',
+    ],
+    specifications: [
+      { label: 'Chocolates', value: 'Dairy Milk assortment (customisable count)' },
+      { label: 'Florals', value: 'Crafted lavender roses & baby’s breath accents' },
+      { label: 'Message Card', value: 'Personalised card included' },
+      { label: 'Availability', value: 'Made to order via WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'pressed-floral-oval-resin-chain',
+    name: 'Pressed Rose & Gold-Flake Oval Resin Chain',
+    category: 'Resin Chains',
+    tags: ['Resin Necklace', 'Pressed Flowers', 'Jewellery'],
+    price: undefined,
+    image: '/images/resin-chain-botanical.jpg',
+    imageAlt:
+      'Delicate gold chain necklace with an oval clear resin pendant preserving blush pink petals and champagne gold flakes on a cream bust',
+    shortDescription:
+      'Delicate gold-toned chain carrying a crystal-clear oval resin pendant filled with pressed blush petals and subtle gold flakes.',
+    fullDescription:
+      'An understated heirloom pendant preserving soft blush botanical petals and fine champagne gold flakes inside a smooth oval resin cabochon, suspended from a fine gold-toned chain for everyday wear or heartfelt gifting.',
+    customisationDetails: [
+      'Choice of pressed flower shades (blush pink, lavender, ivory, or teal)',
+      'Optional tiny initial or gold foil density preference',
+      'Gold or rose-gold chain tone options',
+      'Delivered on Heaven Eleven signature gift packaging',
+    ],
+    specifications: [
+      { label: 'Pendant', value: 'Oval clear resin with preserved botanicals' },
+      { label: 'Chain', value: 'Delicate gold-toned link chain' },
+      { label: 'Packaging', value: 'Heaven Eleven branded jewellery card' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'pressed-floral-triangle-resin-pendant',
+    name: 'Pressed Floral Triangle Resin Chain Pendant',
+    category: 'Resin Chains',
+    tags: ['Resin Jewellery', 'Pressed Flowers', 'Gift Carded'],
+    price: undefined,
+    image: '/images/pressed-floral-resin-pendant.jpg',
+    imageAlt:
+      'Gold triangle bezel pendant with real pressed pink and purple flowers in clear resin on a Heaven Eleven kraft card',
+    shortDescription:
+      'Real pressed blooms preserved inside a gold-toned geometric pendant on a matching chain, presented on Heaven Eleven signature packaging.',
+    fullDescription:
+      'Wearable botanical art crafted by suspending delicate dried rose-pink and plum blossoms in crystal-clear resin within a gold triangle bezel. Finished with a matching gold-toned chain and presented on Heaven Eleven’s blush-sealed kraft jewellery card.',
+    customisationDetails: [
+      'Choice of pressed floral colours and botanical arrangement',
+      'Geometric bezel shape preferences on enquiry',
+      'Includes Heaven Eleven branded presentation card',
+    ],
+    specifications: [
+      { label: 'Materials', value: 'Clear resin, real pressed botanicals & gold-toned metal' },
+      { label: 'Packaging', value: 'Heaven Eleven kraft card with official H11 seal' },
+      { label: 'Chain Length', value: 'Available on enquiry' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'custom-alphabet-floral-resin-keychains',
+    name: 'Pressed Floral & Gold-Flake Alphabet Keychains',
+    category: 'Resin Keychains',
+    tags: ['Initial Keychain', 'Return Gifts', 'Personalised'],
+    price: undefined,
+    image: '/images/resin-keychain-floral.jpg',
+    imageAlt:
+      'Clear handmade resin alphabet letter H and A keychains filled with pressed pink flowers and gold foil flakes with gold clasps',
+    shortDescription:
+      'Custom alphabet initial keychains cast in clear resin with pressed pink baby’s breath, champagne gold foil, and sturdy gold clasps.',
+    fullDescription:
+      'Personalised resin alphabet keychains crafted to order with real preserved pink blossoms and gleaming gold leaf flakes, finished with a smooth gloss coat and durable gold keyring clasps. Ideal for couple sets, everyday accessories, or curated return gifts.',
+    customisationDetails: [
+      'Any alphabet initial (A–Z) or custom heart/circle charm mould',
+      'Choice of floral colour, shimmer, or translucent tint',
+      'Optional name vinyl lettering or tassel accent',
+      'Available individually, as couple pairs, or bulk event sets',
+    ],
+    specifications: [
+      { label: 'Moulds', value: 'Full A–Z alphabet & geometric shapes' },
+      { label: 'Hardware', value: 'Gold-toned keyring & lobster clasp' },
+      { label: 'Inlays', value: 'Real pressed blooms & metallic gold flakes' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'preserved-floral-resin-photo-frame',
+    name: 'Preserved Rose & Gold-Leaf Resin Photo Frame',
+    category: 'Resin Frames',
+    tags: ['Photo Frame', 'Anniversary', 'Preserved Florals'],
+    price: undefined,
+    image: '/images/resin-photo-frame.jpg',
+    imageAlt:
+      'Clear rectangular handmade resin photo frame inlaid with pressed blush pink roses, white gypsophila flowers, and gold leaf flakes',
+    shortDescription:
+      'Crystal-clear handmade resin photo frame inlaid with preserved blush pink roses, white gypsophila, and gold leaf borders.',
+    fullDescription:
+      'A luminous tabletop photo frame cast in clear resin with preserved blush pink roses, delicate white baby’s breath, and organic gold-leaf flakes framing your favourite memory. Crafted to preserve both special photographs and floral beauty side by side.',
+    customisationDetails: [
+      'Optional embedded or replaceable photo slot layout',
+      'Choice of preserved floral shades and gold-flake border',
+      'Custom names, dates, or short quote engraving along the frame',
+      'Gift-wrapped with protective cushioning for shipping',
+    ],
+    specifications: [
+      { label: 'Material', value: 'Crystal-clear UV-resistant resin & dried blooms' },
+      { label: 'Accents', value: 'Champagne gold leaf flakes' },
+      { label: 'Sizing', value: 'Available on enquiry (portrait or landscape)' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'scalloped-radha-krishna-resin-frame',
+    name: 'Scalloped Gold-Flake Radha Krishna Resin Frame',
+    category: 'Resin Frames',
+    tags: ['Devotional', 'Festive Gift', 'Tabletop Keepsake'],
+    price: undefined,
+    image: '/images/radha-krishna-resin-frame.jpg',
+    imageAlt:
+      'Scalloped teal and gold-flake resin tabletop frame featuring Radha Krishna artwork and a peacock feather on a matching scalloped base',
+    shortDescription:
+      'Scalloped emerald-teal and gold-flake resin tabletop frame featuring Radha Krishna and a peacock feather on a matching scalloped stand.',
+    fullDescription:
+      'A serene devotional keepsake cast in a scalloped silhouette with translucent emerald-teal edges and suspended gold flakes. Features luminous Radha Krishna artwork accented by a delicate peacock feather, paired with a custom-fitted scalloped resin base.',
+    customisationDetails: [
+      'Choice of translucent border tint and gold-flake shimmer',
+      'Matching scalloped resin base included',
+      'Optional personalised message card for festive gifting',
+    ],
+    specifications: [
+      { label: 'Finish', value: 'Scalloped clear & emerald resin with gold-flake border' },
+      { label: 'Base', value: 'Detachable matching scalloped resin stand' },
+      { label: 'Dimensions', value: 'Available on enquiry' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'polaroid-floral-keepsake-bouquet',
+    name: 'Personalised Polaroid & Blush Rose Bouquet',
+    category: 'Handmade Bouquets',
+    tags: ['Birthday', 'Memories', 'Keepsake Bouquet'],
+    price: undefined,
+    image: '/images/polaroid-floral-bouquet.jpg',
+    imageAlt:
+      'Handmade blush pink bouquet with crafted roses, pampas accents, personalised Polaroid photos, gold carriage topper, and white satin bow',
+    shortDescription:
+      'Blush-wrapped handmade bouquet combining delicate crafted roses, dried pampas accents, custom Polaroid prints, and a celebration topper.',
+    fullDescription:
+      'A keepsake bouquet crafted to stay fresh long after the celebration. Soft blush roses and airy pampas grass are hand-wrapped in pastel paper with a crisp white satin ribbon bow, elevated with custom-printed Polaroid memory sticks and a personalised celebration plaque.',
+    customisationDetails: [
+      'Selection of your favourite Polaroid-style photographs',
+      'Personalised name and occasion topper message',
+      'Choice of blush pink, cream, or custom pastel wrapping',
+      'Satin ribbon bow and floral colour preferences',
+    ],
+    specifications: [
+      { label: 'Arrangement', value: 'Handcrafted everlasting blooms & dried plumes' },
+      { label: 'Personalisation', value: 'Photo prints & custom message plaque' },
+      { label: 'Size', value: 'Confirmed on enquiry' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp per delivery date' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'ocean-wave-seashell-resin-art',
+    name: 'Ocean Wave & Seashell Resin Easel Art',
+    category: 'Resin Art',
+    tags: ['Coastal', 'Decor', 'Easel Art'],
+    price: undefined,
+    image: '/images/ocean-wave-resin-plaque.jpg',
+    imageAlt:
+      'Round ocean-themed resin art plaque on wooden easel with cobalt waves, seashells, pearls, pebbles, and sand lettering',
+    shortDescription:
+      'Layered turquoise and cobalt ocean waves meeting textured sand, real seashells, pebbles, pearls, and a subtle custom message.',
+    fullDescription:
+      'Inspired by serene coastlines, this round resin art piece captures multi-layered ocean waves curling over a sandy shore embellished with natural seashells, smooth stones, faux pearls, and moss details. Displayed on a wooden easel, it can be personalised with a short message written in the sand.',
+    customisationDetails: [
+      'Custom short word or initials written in the textured sand',
+      'Natural seashells, pebbles, and pearl embellishments',
+      'Wooden easel stand included for tabletop display',
+      'Optional gift-box packaging with handwritten note',
+    ],
+    specifications: [
+      { label: 'Medium', value: 'Multi-layer tinted epoxy resin & natural shells' },
+      { label: 'Display', value: 'Wooden easel stand included' },
+      { label: 'Dimensions', value: 'Available on enquiry' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'marble-gold-botanical-deer-resin-art',
+    name: 'Marble & Gold Botanical Deer Resin Art',
+    category: 'Resin Art',
+    tags: ['Luxury Decor', 'Housewarming', 'Statement Piece'],
+    price: undefined,
+    image: '/images/botanical-deer-resin-art.jpg',
+    imageAlt:
+      'Gold-rimmed circular resin art featuring white-grey marble, deep teal ginkgo leaves, golden deer figurines, and metallic accents',
+    shortDescription:
+      'Gold-rimmed circular resin statement piece blending marbled stone swirls, deep teal botanical motifs, and golden deer details.',
+    fullDescription:
+      'An editorial decor accent crafted with rich contrasts: soft grey-and-ivory marble resin meets deep teal botanical leaf patterns, warm terracotta geometric accents, suspended metallic gold orbs, and sculpted golden deer silhouettes enclosed in a sleek gold rim.',
+    customisationDetails: [
+      'Custom colour palette adjustments on request',
+      'Optional back-plate dedication or housewarming tag',
+      'Protective gift packaging for safe delivery',
+    ],
+    specifications: [
+      { label: 'Frame', value: 'Circular metallic gold-toned rim' },
+      { label: 'Style', value: 'Marble, botanical inlay & sculpted metallic motifs' },
+      { label: 'Dimensions', value: 'Available on enquiry' },
+      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
+    ],
+    featured: false,
+  },
+];
+
+export const GALLERY_ITEMS = PRODUCTS;
