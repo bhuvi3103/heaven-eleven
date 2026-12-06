@@ -73,12 +73,17 @@ export function resolveRoute(pathname: string): ResolvedRoute {
 function buildOrganizationSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'OnlineStore',
     name: BRAND_CONFIG.name,
     url: `${BRAND_CONFIG.siteUrl}/`,
     logo: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
     description: BRAND_CONFIG.seoDescription,
     sameAs: [BRAND_CONFIG.instagramUrl],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: BRAND_CONFIG.whatsappDisplay,
+      contactType: 'customer service',
+    },
   };
 }
 

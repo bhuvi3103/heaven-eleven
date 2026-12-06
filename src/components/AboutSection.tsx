@@ -44,7 +44,7 @@ export function AboutSection() {
           <Reveal delayMs={120} className="lg:col-span-7 space-y-6">
             <div>
               <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
-                The Atelier
+                Our Story
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">
                 About Heaven Eleven
@@ -53,10 +53,10 @@ export function AboutSection() {
 
             <div className="space-y-4 text-base text-[#765B60] leading-relaxed">
               <p>
-                Heaven Eleven is an independent handmade and personalised gifting studio dedicated to
-                turning cherished moments into lasting keepsakes. Every resin frame, botanical resin
-                chain, alphabet keychain, chocolate bouquet, and Polaroid arrangement is crafted
-                with unhurried attention to colour, texture, and personal detail.
+                Heaven Eleven is an online customised gifting brand managed by Janani, dedicated to
+                turning cherished moments into lasting keepsakes. Explore personalised gifts,
+                resin frames, botanical resin chains, alphabet keychains, chocolate bouquets,
+                and Polaroid arrangements, thoughtfully created for special occasions.
               </p>
               <p>
                 Because the most meaningful gifts are never one-size-fits-all, each piece is made to
@@ -81,7 +81,7 @@ export function AboutSection() {
               <div>
                 <h3 className="font-serif text-lg font-medium text-[#713D46]">Personal Guidance</h3>
                 <p className="text-xs text-[#765B60] mt-1 leading-relaxed">
-                  Direct one-to-one ordering and consultation on {BRAND_CONFIG.whatsappDisplay}.
+                  Personalised online enquiries and ordering through WhatsApp, with courier delivery.
                 </p>
               </div>
             </div>
