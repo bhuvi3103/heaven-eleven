@@ -13,6 +13,7 @@ import {
 
 export type ResolvedRoute =
   | { type: 'home'; pathname: '/' }
+  | { type: 'resin-art-pondicherry'; pathname: '/resin-art-pondicherry' }
   | { type: 'collection'; pathname: string; collection: CollectionInfo }
   | { type: 'product'; pathname: string; product: Product; collection: CollectionInfo }
   | { type: 'not-found'; pathname: string };
@@ -39,6 +40,13 @@ export function resolveRoute(pathname: string): ResolvedRoute {
 
   if (normalized === '/') {
     return { type: 'home', pathname: '/' };
+  }
+
+  if (normalized === '/resin-art-pondicherry') {
+    return {
+      type: 'resin-art-pondicherry',
+      pathname: '/resin-art-pondicherry',
+    };
   }
 
   if (normalized.startsWith('/collections/')) {
@@ -126,6 +134,68 @@ export function getRouteSeo(pathname: string): RouteSeoData {
       ogImage: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
       ogImageAlt: 'Heaven Eleven official emblem for customised gifts, resin art and bouquets',
       jsonLd: [buildOrganizationSchema(), buildWebSiteSchema(), itemListSchema],
+    };
+  }
+
+  if (route.type === 'resin-art-pondicherry') {
+    const pageUrl = `${BRAND_CONFIG.siteUrl}/resin-art-pondicherry`;
+    const resinProducts = PRODUCTS.filter((product) =>
+      ['Resin Art', 'Resin Chains', 'Resin Keychains', 'Resin Frames'].includes(product.category)
+    );
+
+    const breadcrumbSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${BRAND_CONFIG.siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Resin Art in Pondicherry',
+          item: pageUrl,
+        },
+      ],
+    };
+
+    const pageSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Customised Resin Art & Gifts in Pondicherry',
+      description:
+        'Explore customised resin art, pressed-floral chains, keychains and frames from Heaven Eleven, an online gifting brand based in Pondicherry.',
+      url: pageUrl,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: BRAND_CONFIG.name,
+        url: `${BRAND_CONFIG.siteUrl}/`,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: resinProducts.length,
+        itemListElement: resinProducts.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.name,
+          url: `${BRAND_CONFIG.siteUrl}${getProductPath(product.id)}`,
+        })),
+      },
+    };
+
+    return {
+      title: 'Resin Art in Pondicherry | Customised Resin Gifts',
+      description:
+        'Explore customised resin art, resin keychains, pressed-floral chains and photo frames in Pondicherry. Browse Heaven Eleven creations and enquire online.',
+      canonicalUrl: pageUrl,
+      robots: indexRobots,
+      ogType: 'website',
+      ogImage: `${BRAND_CONFIG.siteUrl}/images/ocean-wave-resin-plaque.jpg`,
+      ogImageAlt: 'Ocean wave and seashell resin art by Heaven Eleven',
+      jsonLd: [buildOrganizationSchema(), breadcrumbSchema, pageSchema],
     };
   }
 

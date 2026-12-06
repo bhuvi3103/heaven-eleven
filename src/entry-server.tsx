@@ -17,6 +17,11 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
     changefreq: 'weekly',
     priority: '1.0',
   },
+  {
+    loc: `${BRAND_CONFIG.siteUrl}/resin-art-pondicherry`,
+    changefreq: 'weekly',
+    priority: '0.9',
+  },
   ...COLLECTIONS.map((collection) => ({
     loc: `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`,
     changefreq: 'weekly' as const,
@@ -31,6 +36,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
 
 export const PRERENDER_PATHS: string[] = [
   '/',
+  '/resin-art-pondicherry',
   ...COLLECTIONS.map((collection) => getCollectionPath(collection.id)),
   ...PRODUCTS.map((product) => getProductPath(product.id)),
   '/404',

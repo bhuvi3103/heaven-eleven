@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ChainSectionDivider, SpecialtyMarquee } from './components/BoutiqueGraphics';
 import { CollectionPage } from './components/CollectionPage';
+import { ResinArtPondicherryPage } from './components/ResinArtPondicherryPage';
 import { ProductPage } from './components/ProductPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { PRODUCTS, Product, ProductCategory, getCollectionPath } from './data/products';
@@ -178,6 +179,13 @@ export function App({ initialPath }: AppProps) {
         {route.type === 'collection' && (
           <CollectionPage
             collection={route.collection}
+            onNavigate={navigate}
+            onSelectProduct={openProductDetail}
+          />
+        )}
+
+        {route.type === 'resin-art-pondicherry' && (
+          <ResinArtPondicherryPage
             onNavigate={navigate}
             onSelectProduct={openProductDetail}
           />
