@@ -9,7 +9,12 @@ export const BRAND_CONFIG = {
   monogram: 'H11',
   tagline: 'Little Creations. Endless Memories.',
   subTagline:
-    'Thoughtfully handcrafted gifts, made to turn your special moments into beautiful memories.',
+    'Heaven Eleven crafts thoughtful customised gifts, resin art, resin keychains, resin frames, and handmade & chocolate bouquets — made to order and personalised via WhatsApp.',
+  siteUrl: 'https://www.heaveneleven.in',
+  siteDomain: 'www.heaveneleven.in',
+  seoTitle: 'Heaven Eleven | Customised Gifts, Resin Art & Bouquets',
+  seoDescription:
+    'Discover Heaven Eleven for beautiful customised gifts, resin art, resin keychains and bouquets. Explore our collection and order through WhatsApp.',
   logoPath: '/images/heaven-eleven-logo.jpg',
   instagramHandle: '@heaven_.eleven',
   instagramUrl: 'https://www.instagram.com/heaven_.eleven/',

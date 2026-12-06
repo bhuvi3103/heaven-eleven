@@ -11,6 +11,7 @@ interface ProductCatalogueProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onSelectProduct: (product: Product) => void;
+  onNavigate?: (path: string) => void;
 }
 
 const FILTER_TABS: CategoryFilter[] = [
@@ -24,6 +25,7 @@ export function ProductCatalogue({
   searchQuery,
   onSearchChange,
   onSelectProduct,
+  onNavigate,
 }: ProductCatalogueProps) {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -108,6 +110,7 @@ export function ProductCatalogue({
                 key={product.id}
                 product={product}
                 onSelectProduct={onSelectProduct}
+                onNavigate={onNavigate}
               />
             ))}
           </div>

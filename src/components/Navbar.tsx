@@ -1,22 +1,36 @@
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config/brand';
 import { InstagramIcon } from './InstagramIcon';
+import { PictureImage } from './PictureImage';
 
 const NAV_LINKS = [
-  { label: 'Collections', href: '#collections' },
-  { label: 'Catalogue', href: '#catalogue' },
-  { label: 'Custom Orders', href: '#custom-orders' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'About', href: '#about' },
+  { label: 'Collections', href: '/#collections' },
+  { label: 'Catalogue', href: '/#catalogue' },
+  { label: 'Custom Orders', href: '/#custom-orders' },
+  { label: 'Gallery', href: '/#gallery' },
+  { label: 'About', href: '/#about' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function Navbar({ onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const generalWhatsAppUrl = buildWhatsAppUrl(
     'Hello Heaven Eleven, I would like to enquire about your handmade gifts.'
   );
+
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate(href);
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-[#FFF9F5]/95 backdrop-blur-sm border-b border-[#EADBD2]">
@@ -24,14 +38,18 @@ export function Navbar() {
         <div className="h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
             className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0"
             aria-label="Heaven Eleven Home"
           >
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#C6A15B]/60 bg-[#F7D5D2] shrink-0 transition-transform duration-300 group-hover:scale-[1.03]">
-              <img
+              <PictureImage
                 src={BRAND_CONFIG.logoPath}
                 alt="Heaven Eleven Official Logo"
+                loading="eager"
+                width={48}
+                height={48}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -51,6 +69,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-medium tracking-wide text-[#3B2328] hover:text-[#713D46] transition-colors relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#C6A15B] hover:after:w-full after:transition-all after:duration-300"
               >
                 {link.label}
@@ -117,7 +136,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="py-2.5 px-2 text-base font-serif tracking-wide text-[#3B2328] hover:text-[#713D46] border-b border-[#EADBD2]/60 last:border-b-0"
               >
                 {link.label}

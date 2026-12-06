@@ -1,6 +1,7 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { CornerChainSwag, GoldChainCircleWrap } from './BoutiqueGraphics';
+import { PictureImage } from './PictureImage';
 
 export function HeroSection() {
   return (
@@ -21,14 +22,14 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F7D5D2]/50 border border-[#C6A15B]/50 text-[#713D46]">
               <Sparkles className="w-3.5 h-3.5 text-[#C6A15B] animate-gold-pulse" />
               <span className="text-[11px] uppercase tracking-[0.2em] font-medium">
-                Handmade &amp; Personalised Gifting
+                {BRAND_CONFIG.tagline}
               </span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.85rem] font-medium tracking-tight text-[#3B2328] leading-[1.06]">
-              Little Creations.
-              <span className="block text-[#713D46] italic font-normal mt-1">
-                Endless Memories.
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] font-medium tracking-tight text-[#3B2328] leading-[1.08]">
+              Heaven Eleven
+              <span className="block text-[#713D46] italic font-normal mt-1.5 text-3xl sm:text-4xl lg:text-[2.65rem]">
+                Customised Gifts, Resin Art &amp; Bouquets
               </span>
             </h1>
 
@@ -81,18 +82,25 @@ export function HeroSection() {
                 <div className="col-span-7 space-y-4">
                   <div className="border border-[#EADBD2] bg-[#FFF9F5] p-2 shadow-sm animate-float-slow">
                     <div className="aspect-[4/5] overflow-hidden">
-                      <img
+                      <PictureImage
                         src="/images/couple-keepsake-resin-plaque.jpg"
                         alt="Customised couple photo and dried floral resin plaque by Heaven Eleven"
+                        loading="eager"
+                        fetchPriority="high"
+                        width={558}
+                        height={691}
                         className="w-full h-full object-cover"
                       />
                     </div>
                   </div>
                   <div className="border border-[#EADBD2] bg-[#FFF9F5] p-2 shadow-sm hidden sm:block">
                     <div className="aspect-[16/10] overflow-hidden">
-                      <img
+                      <PictureImage
                         src="/images/resin-keychain-floral.jpg"
                         alt="Pressed floral custom alphabet resin keychains by Heaven Eleven"
+                        loading="eager"
+                        width={747}
+                        height={1000}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -103,9 +111,12 @@ export function HeroSection() {
                 <div className="col-span-5 space-y-4">
                   <div className="border border-[#EADBD2] bg-[#FFF9F5] p-2 flex flex-col items-center text-center">
                     <GoldChainCircleWrap sizeClass="w-24 h-24 sm:w-28 sm:h-28">
-                      <img
+                      <PictureImage
                         src={BRAND_CONFIG.logoPath}
                         alt="Heaven Eleven Official Emblem framed in gold chain links"
+                        loading="eager"
+                        width={112}
+                        height={112}
                         className="w-full h-full object-cover"
                       />
                     </GoldChainCircleWrap>
@@ -116,9 +127,12 @@ export function HeroSection() {
 
                   <div className="border border-[#EADBD2] bg-[#FFF9F5] p-2 shadow-sm animate-float-alt">
                     <div className="aspect-[4/5] overflow-hidden">
-                      <img
+                      <PictureImage
                         src="/images/ferrero-rocher-bouquet.jpg"
                         alt="Luxury Ferrero Rocher chocolate bouquet by Heaven Eleven"
+                        loading="eager"
+                        width={655}
+                        height={798}
                         className="w-full h-full object-cover scale-[1.06]"
                       />
                     </div>
@@ -126,9 +140,12 @@ export function HeroSection() {
 
                   <div className="border border-[#EADBD2] bg-[#FFF9F5] p-2 shadow-sm">
                     <div className="aspect-[4/3] overflow-hidden">
-                      <img
+                      <PictureImage
                         src="/images/resin-chain-botanical.jpg"
                         alt="Pressed botanical resin chain pendant by Heaven Eleven"
+                        loading="eager"
+                        width={747}
+                        height={1000}
                         className="w-full h-full object-cover object-center"
                       />
                     </div>

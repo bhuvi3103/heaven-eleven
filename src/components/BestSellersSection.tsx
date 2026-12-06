@@ -4,9 +4,10 @@ import { Reveal } from './Reveal';
 
 interface BestSellersSectionProps {
   onSelectProduct: (product: Product) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function BestSellersSection({ onSelectProduct }: BestSellersSectionProps) {
+export function BestSellersSection({ onSelectProduct, onNavigate }: BestSellersSectionProps) {
   const bestSellers = PRODUCTS.filter((product) => product.featured);
 
   return (
@@ -30,7 +31,11 @@ export function BestSellersSection({ onSelectProduct }: BestSellersSectionProps)
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {bestSellers.map((product, index) => (
             <Reveal key={product.id} delayMs={index * 100}>
-              <ProductCard product={product} onSelectProduct={onSelectProduct} />
+              <ProductCard
+                product={product}
+                onSelectProduct={onSelectProduct}
+                onNavigate={onNavigate}
+              />
             </Reveal>
           ))}
         </div>

@@ -1,5 +1,6 @@
+import { MouseEvent } from 'react';
 import { Eye, MessageCircle } from 'lucide-react';
-import { Product } from '../data/products';
+import { Product, getCollectionPath, getProductPath } from '../data/products';
 import { buildProductWhatsAppUrl } from '../config/brand';
 import { ProductVisual } from './ProductVisual';
 import { CornerChainSwag } from './BoutiqueGraphics';
@@ -7,13 +8,25 @@ import { CornerChainSwag } from './BoutiqueGraphics';
 interface ProductCardProps {
   product: Product;
   onSelectProduct: (product: Product) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
+export function ProductCard({ product, onSelectProduct, onNavigate }: ProductCardProps) {
   const whatsappHref = buildProductWhatsAppUrl({
     productName: product.name,
     category: product.category,
   });
+
+  const productPath = getProductPath(product.id);
+  const collectionPath = getCollectionPath(product.category);
+
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(path);
+  };
 
   return (
     <article className="group relative bg-[#FFF9F5] border border-[#EADBD2] hover:border-[#C6A15B] transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col overflow-hidden">
@@ -23,11 +36,11 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
       </div>
 
       {/* Product Photo */}
-      <button
-        type="button"
-        onClick={() => onSelectProduct(product)}
-        className="block w-full text-left p-3 pb-0 cursor-pointer focus:outline-none"
-        aria-label={`View details for ${product.name}`}
+      <a
+        href={productPath}
+        onClick={(e) => handleLinkClick(e, productPath)}
+        className="block w-full text-left p-3 pb-0 focus:outline-none"
+        aria-label={`View ${product.name}`}
       >
         <ProductVisual
           image={product.image}
@@ -36,15 +49,19 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           imageScaleClass={product.imageScaleClass}
           aspectClass="aspect-[4/5]"
         />
-      </button>
+      </a>
 
       {/* Card Body */}
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">
+            <a
+              href={collectionPath}
+              onClick={(e) => handleLinkClick(e, collectionPath)}
+              className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold hover:text-[#713D46] transition-colors"
+            >
               {product.category}
-            </span>
+            </a>
             {product.featured && (
               <span className="text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F7D5D2]/65 text-[#713D46] font-medium">
                 Signature
@@ -53,13 +70,13 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           </div>
 
           <h3 className="font-serif text-xl sm:text-[1.35rem] font-medium text-[#3B2328] mt-1.5 leading-snug">
-            <button
-              type="button"
-              onClick={() => onSelectProduct(product)}
-              className="text-left hover:text-[#713D46] transition-colors cursor-pointer"
+            <a
+              href={productPath}
+              onClick={(e) => handleLinkClick(e, productPath)}
+              className="text-left hover:text-[#713D46] transition-colors"
             >
               {product.name}
-            </button>
+            </a>
           </h3>
 
           <p className="text-sm text-[#765B60] mt-2 line-clamp-2 leading-relaxed">

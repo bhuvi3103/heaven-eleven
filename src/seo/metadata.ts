@@ -1,0 +1,356 @@
+import { BRAND_CONFIG } from '../config/brand';
+import {
+  COLLECTIONS,
+  CollectionInfo,
+  PRODUCTS,
+  Product,
+  getCollectionByCategory,
+  getCollectionBySlug,
+  getCollectionPath,
+  getProductById,
+  getProductPath,
+} from '../data/products';
+
+export type ResolvedRoute =
+  | { type: 'home'; pathname: '/' }
+  | { type: 'collection'; pathname: string; collection: CollectionInfo }
+  | { type: 'product'; pathname: string; product: Product; collection: CollectionInfo }
+  | { type: 'not-found'; pathname: string };
+
+export interface RouteSeoData {
+  title: string;
+  description: string;
+  canonicalUrl: string | null;
+  robots: string;
+  ogType: 'website' | 'product';
+  ogImage: string;
+  ogImageAlt: string;
+  jsonLd: Record<string, unknown>[];
+}
+
+export function normalizePathname(pathname: string): string {
+  const clean = pathname.split('?')[0].split('#')[0] || '/';
+  if (clean === '/' || clean === '/index.html') return '/';
+  return clean.replace(/\/+$/, '') || '/';
+}
+
+export function resolveRoute(pathname: string): ResolvedRoute {
+  const normalized = normalizePathname(pathname);
+
+  if (normalized === '/') {
+    return { type: 'home', pathname: '/' };
+  }
+
+  if (normalized.startsWith('/collections/')) {
+    const slug = normalized.slice('/collections/'.length);
+    const collection = getCollectionBySlug(slug);
+    if (collection) {
+      return {
+        type: 'collection',
+        pathname: `/collections/${collection.slug}`,
+        collection,
+      };
+    }
+  }
+
+  if (normalized.startsWith('/products/')) {
+    const id = normalized.slice('/products/'.length);
+    const product = getProductById(id);
+    if (product) {
+      const collection = getCollectionByCategory(product.category) ?? COLLECTIONS[0];
+      return {
+        type: 'product',
+        pathname: getProductPath(product.id),
+        product,
+        collection,
+      };
+    }
+  }
+
+  return { type: 'not-found', pathname: normalized };
+}
+
+function buildOrganizationSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: BRAND_CONFIG.name,
+    url: `${BRAND_CONFIG.siteUrl}/`,
+    logo: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
+    description: BRAND_CONFIG.seoDescription,
+    sameAs: [BRAND_CONFIG.instagramUrl],
+  };
+}
+
+function buildWebSiteSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: BRAND_CONFIG.name,
+    url: `${BRAND_CONFIG.siteUrl}/`,
+    inLanguage: 'en',
+    description: BRAND_CONFIG.seoDescription,
+  };
+}
+
+export function getRouteSeo(pathname: string): RouteSeoData {
+  const route = resolveRoute(pathname);
+  const indexRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  if (route.type === 'home') {
+    const homeUrl = `${BRAND_CONFIG.siteUrl}/`;
+    const itemListSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Heaven Eleven Signature Collections',
+      numberOfItems: COLLECTIONS.length,
+      itemListElement: COLLECTIONS.map((collection, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: collection.name,
+        url: `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`,
+      })),
+    };
+
+    return {
+      title: BRAND_CONFIG.seoTitle,
+      description: BRAND_CONFIG.seoDescription,
+      canonicalUrl: homeUrl,
+      robots: indexRobots,
+      ogType: 'website',
+      ogImage: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
+      ogImageAlt: 'Heaven Eleven official emblem for customised gifts, resin art and bouquets',
+      jsonLd: [buildOrganizationSchema(), buildWebSiteSchema(), itemListSchema],
+    };
+  }
+
+  if (route.type === 'collection') {
+    const { collection } = route;
+    const collectionUrl = `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`;
+    const productsInCollection = PRODUCTS.filter((p) => p.category === collection.id);
+
+    const breadcrumbSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${BRAND_CONFIG.siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: collection.name,
+          item: collectionUrl,
+        },
+      ],
+    };
+
+    const collectionSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${collection.name} | ${BRAND_CONFIG.name}`,
+      description: collection.seoDescription,
+      url: collectionUrl,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: BRAND_CONFIG.name,
+        url: `${BRAND_CONFIG.siteUrl}/`,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: productsInCollection.length,
+        itemListElement: productsInCollection.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.name,
+          url: `${BRAND_CONFIG.siteUrl}${getProductPath(product.id)}`,
+        })),
+      },
+    };
+
+    return {
+      title: collection.seoTitle,
+      description: collection.seoDescription,
+      canonicalUrl: collectionUrl,
+      robots: indexRobots,
+      ogType: 'website',
+      ogImage: `${BRAND_CONFIG.siteUrl}${collection.coverImage}`,
+      ogImageAlt: collection.coverAlt,
+      jsonLd: [buildOrganizationSchema(), breadcrumbSchema, collectionSchema],
+    };
+  }
+
+  if (route.type === 'product') {
+    const { product, collection } = route;
+    const productUrl = `${BRAND_CONFIG.siteUrl}${getProductPath(product.id)}`;
+    const collectionUrl = `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`;
+
+    const breadcrumbSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${BRAND_CONFIG.siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: collection.name,
+          item: collectionUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: product.name,
+          item: productUrl,
+        },
+      ],
+    };
+
+    const productSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.fullDescription,
+      image: [`${BRAND_CONFIG.siteUrl}${product.image}`],
+      category: product.category,
+      sku: product.id,
+      url: productUrl,
+      brand: {
+        '@type': 'Brand',
+        name: BRAND_CONFIG.name,
+      },
+    };
+
+    return {
+      title: `${product.name} | ${BRAND_CONFIG.name}`,
+      description: `${product.shortDescription} Customised to order by Heaven Eleven via WhatsApp.`,
+      canonicalUrl: productUrl,
+      robots: indexRobots,
+      ogType: 'product',
+      ogImage: `${BRAND_CONFIG.siteUrl}${product.image}`,
+      ogImageAlt: product.imageAlt,
+      jsonLd: [buildOrganizationSchema(), breadcrumbSchema, productSchema],
+    };
+  }
+
+  return {
+    title: `Page Not Found | ${BRAND_CONFIG.name}`,
+    description: `The requested page could not be found on ${BRAND_CONFIG.name}.`,
+    canonicalUrl: null,
+    robots: 'noindex, nofollow',
+    ogType: 'website',
+    ogImage: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.logoPath}`,
+    ogImageAlt: 'Heaven Eleven official emblem',
+    jsonLd: [],
+  };
+}
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeJsonLd(obj: Record<string, unknown>): string {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+/**
+ * Generates head meta, canonical, Open Graph, Twitter Card, and JSON-LD HTML tags for SSR/prerender.
+ */
+export function renderSeoHeadTags(seo: RouteSeoData): string {
+  const tags: string[] = [
+    `<title>${escapeHtmlAttr(seo.title)}</title>`,
+    `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
+  ];
+
+  if (seo.canonicalUrl) {
+    tags.push(`<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`);
+    tags.push(`<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`);
+  }
+
+  tags.push(
+    `<meta property="og:site_name" content="${escapeHtmlAttr(BRAND_CONFIG.name)}" />`,
+    `<meta property="og:locale" content="en_IN" />`,
+    `<meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`,
+    `<meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta property="og:type" content="${seo.ogType}" />`,
+    `<meta property="og:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`
+  );
+
+  for (const schema of seo.jsonLd) {
+    tags.push(`<script type="application/ld+json" data-seo-ld="true">${escapeJsonLd(schema)}</script>`);
+  }
+
+  return tags.join('\n    ');
+}
+
+function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
+  let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+/**
+ * Synchronizes document head metadata and JSON-LD on client-side route transitions.
+ */
+export function applyClientSeo(pathname: string): void {
+  if (typeof document === 'undefined') return;
+  const seo = getRouteSeo(pathname);
+
+  document.title = seo.title;
+  upsertMeta('name', 'description', seo.description);
+  upsertMeta('name', 'robots', seo.robots);
+  upsertMeta('property', 'og:title', seo.title);
+  upsertMeta('property', 'og:description', seo.description);
+  upsertMeta('property', 'og:type', seo.ogType);
+  upsertMeta('property', 'og:image', seo.ogImage);
+  upsertMeta('property', 'og:image:alt', seo.ogImageAlt);
+  upsertMeta('name', 'twitter:title', seo.title);
+  upsertMeta('name', 'twitter:description', seo.description);
+  upsertMeta('name', 'twitter:image', seo.ogImage);
+  upsertMeta('name', 'twitter:image:alt', seo.ogImageAlt);
+
+  let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (seo.canonicalUrl) {
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = seo.canonicalUrl;
+    upsertMeta('property', 'og:url', seo.canonicalUrl);
+  } else {
+    canonical?.remove();
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+  }
+
+  document.head.querySelectorAll('script[data-seo-ld="true"]').forEach((node) => node.remove());
+  for (const schema of seo.jsonLd) {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.setAttribute('data-seo-ld', 'true');
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+  }
+}

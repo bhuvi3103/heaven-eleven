@@ -9,9 +9,12 @@ export type ProductCategory =
 
 export interface CollectionInfo {
   id: ProductCategory;
+  slug: string;
   name: ProductCategory;
   subtitle: string;
   description: string;
+  seoTitle: string;
+  seoDescription: string;
   coverImage: string;
   coverAlt: string;
   imagePosition?: string;
@@ -45,65 +48,93 @@ export interface Product {
 export const COLLECTIONS: CollectionInfo[] = [
   {
     id: 'Resin Art',
+    slug: 'resin-art',
     name: 'Resin Art',
     subtitle: 'Hand-Poured Keepsakes',
     description:
       'Ocean-wave plaques, marbled botanical decor, and coastal shell pieces poured by hand in luminous resin.',
+    seoTitle: 'Resin Art | Heaven Eleven Handcrafted Resin Keepsakes',
+    seoDescription:
+      'Explore handcrafted Heaven Eleven resin art including ocean wave seashell plaques and marble gold botanical decor. Personalised and ordered via WhatsApp.',
     coverImage: '/images/botanical-deer-resin-art.jpg',
     coverAlt: 'Heaven Eleven marble and gold botanical deer resin art piece',
   },
   {
     id: 'Resin Chains',
+    slug: 'resin-chains',
     name: 'Resin Chains',
     subtitle: 'Wearable Botanicals',
     description:
       'Delicate gold-toned pendants and lockets preserving real pressed flowers and champagne gold flakes.',
+    seoTitle: 'Resin Chains & Botanical Pendants | Heaven Eleven',
+    seoDescription:
+      'Discover Heaven Eleven pressed flower resin chains and gold-flake botanical pendant necklaces, handmade to order via WhatsApp.',
     coverImage: '/images/resin-chain-botanical.jpg',
     coverAlt: 'Heaven Eleven oval pressed floral resin chain pendant on velvet bust',
   },
   {
     id: 'Resin Keychains',
+    slug: 'resin-keychains',
     name: 'Resin Keychains',
     subtitle: 'Initials & Floral Charms',
     description:
       'Custom alphabet initials and charm keychains filled with preserved blooms, shimmer, and gold hardware.',
+    seoTitle: 'Resin Keychains | Heaven Eleven Custom Initial & Floral Keychains',
+    seoDescription:
+      'Shop personalised Heaven Eleven resin keychains with real pressed flowers, alphabet initials, and gold-leaf flakes. Customised and ordered via WhatsApp.',
     coverImage: '/images/resin-keychain-floral.jpg',
     coverAlt: 'Heaven Eleven custom pressed floral alphabet resin keychains',
   },
   {
     id: 'Resin Frames',
+    slug: 'resin-frames',
     name: 'Resin Frames',
     subtitle: 'Framed Memories',
     description:
       'Preserved floral photo frames and scalloped tabletop keepsakes designed to hold your dearest memories.',
+    seoTitle: 'Resin Photo Frames & Tabletop Keepsakes | Heaven Eleven',
+    seoDescription:
+      'Explore Heaven Eleven preserved floral resin photo frames and scalloped Radha Krishna tabletop frames. Handcrafted to order via WhatsApp.',
     coverImage: '/images/resin-photo-frame.jpg',
     coverAlt: 'Heaven Eleven clear resin photo frame with preserved blush roses and gold leaf',
   },
   {
     id: 'Chocolate Bouquets',
+    slug: 'chocolate-bouquets',
     name: 'Chocolate Bouquets',
     subtitle: 'Sweet Luxury Wraps',
     description:
       'Hand-wrapped Ferrero Rocher and Dairy Milk chocolate bouquets styled with florals and satin ribbons.',
+    seoTitle: 'Chocolate Bouquets | Heaven Eleven Ferrero Rocher & Dairy Milk Gifts',
+    seoDescription:
+      'Order bespoke Heaven Eleven chocolate bouquets crafted with Ferrero Rocher, Dairy Milk, pastel florals, and satin ribbon bows via WhatsApp.',
     coverImage: '/images/ferrero-rocher-bouquet.jpg',
     coverAlt: 'Heaven Eleven Ferrero Rocher chocolate bouquet with purple florals and ribbon',
     imageScaleClass: 'scale-[1.06]',
   },
   {
     id: 'Handmade Bouquets',
+    slug: 'handmade-bouquets',
     name: 'Handmade Bouquets',
     subtitle: 'Forever Floral Stories',
     description:
       'Everlasting handcrafted blush rose bouquets paired with pampas accents and personalised Polaroid prints.',
+    seoTitle: 'Handmade Bouquets & Polaroid Floral Gifts | Heaven Eleven',
+    seoDescription:
+      'Discover Heaven Eleven handmade bouquets featuring everlasting blush roses, pampas accents, and personalised Polaroid photos. Order via WhatsApp.',
     coverImage: '/images/polaroid-floral-bouquet.jpg',
     coverAlt: 'Heaven Eleven handmade blush floral bouquet with personalised Polaroid memories',
   },
   {
     id: 'Customised Gifts',
+    slug: 'customised-gifts',
     name: 'Customised Gifts',
     subtitle: 'Tailored For Milestones',
     description:
       'Bespoke couple plaques, custom date keepsakes, and made-to-order gifts crafted around your story.',
+    seoTitle: 'Customised Gifts | Heaven Eleven Personalised Resin & Keepsake Gifts',
+    seoDescription:
+      'Explore Heaven Eleven customised gifts including personalised couple photo resin plaques, custom date keepsakes, and bespoke gifting ordered via WhatsApp.',
     coverImage: '/images/couple-keepsake-resin-plaque.jpg',
     coverAlt: 'Heaven Eleven customised couple photo and dried floral resin plaque',
   },
@@ -408,3 +439,28 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const GALLERY_ITEMS = PRODUCTS;
+
+export function getCollectionBySlug(slug: string): CollectionInfo | undefined {
+  return COLLECTIONS.find((collection) => collection.slug === slug);
+}
+
+export function getCollectionByCategory(category: ProductCategory): CollectionInfo | undefined {
+  return COLLECTIONS.find((collection) => collection.id === category);
+}
+
+export function getCollectionPath(category: ProductCategory): string {
+  const collection = getCollectionByCategory(category);
+  return collection ? `/collections/${collection.slug}` : '/#collections';
+}
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find((product) => product.id === id);
+}
+
+export function getProductPath(productId: string): string {
+  return `/products/${productId}`;
+}
+
+export function getWebpPath(imagePath: string): string {
+  return imagePath.replace(/\.jpe?g$/i, '.webp');
+}

@@ -1,12 +1,27 @@
+import { MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { GALLERY_ITEMS, Product } from '../data/products';
+import { GALLERY_ITEMS, Product, getProductPath } from '../data/products';
+import { PictureImage } from './PictureImage';
 import { Reveal } from './Reveal';
 
 interface GallerySectionProps {
   onSelectProduct: (product: Product) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function GallerySection({ onSelectProduct }: GallerySectionProps) {
+export function GallerySection({ onSelectProduct, onNavigate }: GallerySectionProps) {
+  const handleItemClick = (event: MouseEvent<HTMLAnchorElement>, product: Product) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    if (onNavigate) {
+      onNavigate(getProductPath(product.id));
+    } else {
+      onSelectProduct(product);
+    }
+  };
+
   return (
     <section id="gallery" className="py-16 sm:py-24 bg-[#FFF9F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,13 +46,13 @@ export function GallerySection({ onSelectProduct }: GallerySectionProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {GALLERY_ITEMS.map((item, idx) => (
             <Reveal key={item.id} delayMs={Math.min((idx % 3) * 80, 240)}>
-              <button
-                type="button"
-                onClick={() => onSelectProduct(item)}
-                className="group relative w-full text-left border border-[#EADBD2] bg-[#FFF9F5] p-3 hover:border-[#C6A15B] transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer focus:outline-none"
+              <a
+                href={getProductPath(item.id)}
+                onClick={(e) => handleItemClick(e, item)}
+                className="group relative block w-full text-left border border-[#EADBD2] bg-[#FFF9F5] p-3 hover:border-[#C6A15B] transition-all duration-300 hover:-translate-y-1 hover:shadow-md focus:outline-none"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#EADBD2]/25">
-                  <img
+                  <PictureImage
                     src={item.image}
                     alt={item.imageAlt}
                     loading="lazy"
@@ -57,7 +72,7 @@ export function GallerySection({ onSelectProduct }: GallerySectionProps) {
                     </span>
                   </div>
                 </div>
-              </button>
+              </a>
             </Reveal>
           ))}
         </div>

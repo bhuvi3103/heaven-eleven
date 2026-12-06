@@ -1,0 +1,52 @@
+import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import App from './App';
+import { BRAND_CONFIG } from './config/brand';
+import { COLLECTIONS, PRODUCTS, getCollectionPath, getProductPath } from './data/products';
+import { getRouteSeo, renderSeoHeadTags } from './seo/metadata';
+
+export interface SitemapEntry {
+  loc: string;
+  changefreq: 'weekly' | 'monthly';
+  priority: string;
+}
+
+export const SITEMAP_ENTRIES: SitemapEntry[] = [
+  {
+    loc: `${BRAND_CONFIG.siteUrl}/`,
+    changefreq: 'weekly',
+    priority: '1.0',
+  },
+  ...COLLECTIONS.map((collection) => ({
+    loc: `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`,
+    changefreq: 'weekly' as const,
+    priority: '0.8',
+  })),
+  ...PRODUCTS.map((product) => ({
+    loc: `${BRAND_CONFIG.siteUrl}${getProductPath(product.id)}`,
+    changefreq: 'monthly' as const,
+    priority: '0.7',
+  })),
+];
+
+export const PRERENDER_PATHS: string[] = [
+  '/',
+  ...COLLECTIONS.map((collection) => getCollectionPath(collection.id)),
+  ...PRODUCTS.map((product) => getProductPath(product.id)),
+  '/404',
+];
+
+export function renderRoute(pathname: string): {
+  appHtml: string;
+  headTags: string;
+  seo: ReturnType<typeof getRouteSeo>;
+} {
+  const seo = getRouteSeo(pathname);
+  const appHtml = renderToString(
+    <StrictMode>
+      <App initialPath={pathname} />
+    </StrictMode>
+  );
+  const headTags = renderSeoHeadTags(seo);
+  return { appHtml, headTags, seo };
+}

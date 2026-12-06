@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config/brand';
 import { InstagramIcon } from './InstagramIcon';
 import { CornerChainSwag, GoldChainCircleWrap } from './BoutiqueGraphics';
+import { PictureImage } from './PictureImage';
 import { Reveal } from './Reveal';
 
 export function AboutSection() {
@@ -20,9 +21,12 @@ export function AboutSection() {
               <CornerChainSwag position="bottom-right" />
 
               <GoldChainCircleWrap sizeClass="w-52 h-52 sm:w-60 sm:h-60">
-                <img
+                <PictureImage
                   src={BRAND_CONFIG.logoPath}
                   alt="Official Heaven Eleven circular blush pink and champagne gold emblem"
+                  loading="lazy"
+                  width={240}
+                  height={240}
                   className="w-full h-full object-cover"
                 />
               </GoldChainCircleWrap>

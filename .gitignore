@@ -3,6 +3,7 @@ node_modules/
 
 # Production build & caches
 dist/
+.ssr-tmp/
 *.tsbuildinfo
 
 # Environment & secrets

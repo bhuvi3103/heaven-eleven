@@ -17,7 +17,7 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setVisible(true);
             observer.unobserve(entry.target);
           }

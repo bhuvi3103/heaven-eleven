@@ -1,3 +1,5 @@
+import { PictureImage } from './PictureImage';
+
 interface ProductVisualProps {
   image: string;
   alt: string;
@@ -5,6 +7,8 @@ interface ProductVisualProps {
   imageScaleClass?: string;
   aspectClass?: string;
   className?: string;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 /**
@@ -17,13 +21,16 @@ export function ProductVisual({
   imageScaleClass = '',
   aspectClass = 'aspect-[4/5]',
   className = '',
+  loading = 'lazy',
+  fetchPriority = 'auto',
 }: ProductVisualProps) {
   return (
     <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#EADBD2]/30 ${className}`}>
-      <img
+      <PictureImage
         src={image}
         alt={alt}
-        loading="lazy"
+        loading={loading}
+        fetchPriority={fetchPriority}
         className={`w-full h-full object-cover ${imagePosition} ${imageScaleClass} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
       />
     </div>
