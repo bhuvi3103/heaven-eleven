@@ -57,10 +57,19 @@ export function resolveRoute(pathname: string): ResolvedRoute {
     };
   }
 
+  const customCollection = COLLECTIONS.find((collection) => collection.path === normalized);
+  if (customCollection) {
+    return {
+      type: 'collection',
+      pathname: getCollectionPath(customCollection.id),
+      collection: customCollection,
+    };
+  }
+
   if (normalized.startsWith('/collections/')) {
     const slug = normalized.slice('/collections/'.length);
     const collection = getCollectionBySlug(slug);
-    if (collection) {
+    if (collection && !collection.path) {
       return {
         type: 'collection',
         pathname: `/collections/${collection.slug}`,
@@ -374,9 +383,41 @@ export function getRouteSeo(pathname: string): RouteSeoData {
       },
     };
 
+
+    const productMetaDescriptions: Record<string, string> = {
+      'couple-photo-floral-resin-plaque':
+        'Personalised couple photo resin plaque with preserved flowers and gold leaf. A romantic anniversary gift from Heaven Eleven, Pondicherry.',
+      'ferrero-rocher-chocolate-bouquet':
+        'Ferrero Rocher chocolate bouquet with pastel florals and satin ribbon. A luxury birthday or celebration gift from Heaven Eleven.',
+      'dairy-milk-floral-chocolate-bouquet':
+        'Dairy Milk chocolate bouquet with lavender wrapping and crafted roses. A sweet birthday gift from Heaven Eleven, Pondicherry.',
+      'pressed-floral-oval-resin-chain':
+        'Pressed flower resin necklace with blush petals and gold flakes. Discover this elegant floral pendant from Heaven Eleven.',
+      'pressed-floral-triangle-resin-pendant':
+        'Pressed flower resin pendant necklace in a gold-toned geometric design. A delicate floral jewellery gift from Heaven Eleven.',
+      'custom-alphabet-floral-resin-keychains':
+        'Personalised alphabet resin keychains with pressed flowers and gold foil. Unique initial gifts and return gifts from Heaven Eleven.',
+      'preserved-floral-resin-photo-frame':
+        'Floral resin photo frame with preserved blush roses, white flowers and gold leaf. A beautiful keepsake gift from Heaven Eleven.',
+      'scalloped-radha-krishna-resin-frame':
+        'Radha Krishna resin frame with emerald teal details and gold flakes. A distinctive devotional gift from Heaven Eleven, Pondicherry.',
+      'polaroid-floral-keepsake-bouquet':
+        'Personalised Polaroid bouquet with blush roses and pampas accents. Preserve special memories with Heaven Eleven floral gifts.',
+      'ocean-wave-seashell-resin-art':
+        'Ocean wave resin art with real seashells, pearls and textured sand. Coastal-inspired home decor from Heaven Eleven, Pondicherry.',
+      'marble-gold-botanical-deer-resin-art':
+        'Marble and gold botanical deer resin art with teal details. An elegant statement decor piece from Heaven Eleven, Pondicherry.',
+      'purple-bunny-pipe-cleaner-bouquet':
+        'Handmade purple bunny pipe cleaner flower bouquet with lavender tulips, white daisies and pastel lilac wrap from Heaven Eleven, Pondicherry.',
+      'pastel-pipe-cleaner-flower-accessories':
+        'Pastel handmade pipe cleaner flower bud accessories with pearl accents and beaded loops. Discover floral gifts at Heaven Eleven, Pondicherry.',
+      'pink-pipe-cleaner-flower-bouquet':
+        'Handmade pink pipe cleaner flower bouquet with a pink lily, white daisies and pastel pink wrap from Heaven Eleven, Pondicherry.',
+    };
+
     return {
       title: `${product.name} | ${BRAND_CONFIG.name}`,
-      description: `${product.shortDescription} Customised to order by Heaven Eleven via WhatsApp.`,
+      description: productMetaDescriptions[product.id] ?? product.shortDescription,
       canonicalUrl: productUrl,
       robots: indexRobots,
       ogType: 'product',

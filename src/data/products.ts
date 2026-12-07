@@ -5,11 +5,14 @@ export type ProductCategory =
   | 'Resin Frames'
   | 'Chocolate Bouquets'
   | 'Handmade Bouquets'
+  | 'Pipe Cleaner Flowers'
   | 'Customised Gifts';
 
 export interface CollectionInfo {
   id: ProductCategory;
   slug: string;
+  /** Optional custom route path when the collection URL does not use `/collections/${slug}`. */
+  path?: string;
   name: ProductCategory;
   subtitle: string;
   description: string;
@@ -124,6 +127,21 @@ export const COLLECTIONS: CollectionInfo[] = [
       'Discover Heaven Eleven handmade bouquets featuring everlasting blush roses, pampas accents, and personalised Polaroid photos. Order via WhatsApp.',
     coverImage: '/images/polaroid-floral-bouquet.jpg',
     coverAlt: 'Heaven Eleven handmade blush floral bouquet with personalised Polaroid memories',
+  },
+  {
+    id: 'Pipe Cleaner Flowers',
+    slug: 'pipe-cleaner-flowers',
+    path: '/pipe-cleaner-flowers-pondicherry',
+    name: 'Pipe Cleaner Flowers',
+    subtitle: 'Everlasting Chenille Blooms',
+    description:
+      'Discover beautiful handmade pipe cleaner flower bouquets and charming floral creations at Heaven Eleven. Explore colourful arrangements and thoughtful gifts for birthdays, celebrations and special occasions. Contact us on WhatsApp for availability and ordering details.',
+    seoTitle: 'Pipe Cleaner Flowers Pondicherry | Handmade Flower Bouquets – Heaven Eleven',
+    seoDescription:
+      'Discover handmade pipe cleaner flower bouquets and pastel floral accessories in Pondicherry at Heaven Eleven. Browse colourful floral gifts and enquire on WhatsApp.',
+    coverImage: '/images/pink-pipe-cleaner-flower-bouquet.jpg',
+    coverAlt:
+      'Handmade pink pipe cleaner flower bouquet with a pink lily, white daisies, green foliage, pastel pink wrap, and sheer pink bow',
   },
   {
     id: 'Customised Gifts',
@@ -445,6 +463,84 @@ export const PRODUCTS: Product[] = [
     ],
     featured: false,
   },
+  {
+    id: 'purple-bunny-pipe-cleaner-bouquet',
+    name: 'Purple Bunny Pipe Cleaner Bouquet',
+    category: 'Pipe Cleaner Flowers',
+    tags: ['Pipe Cleaner Flowers', 'Bunny Bouquet', 'Floral Gift'],
+    price: undefined,
+    image: '/images/purple-bunny-pipe-cleaner-bouquet.jpg',
+    imageAlt:
+      'Handmade purple pipe cleaner flower bouquet featuring two white bunny characters, three lavender tulips, a purple lily, white daisies, pastel lilac wrapping, and a purple satin ribbon',
+    shortDescription:
+      'Handmade lavender and purple pipe cleaner bouquet arranged with two white bunny characters, three tulips, a central purple bloom, and pastel lilac wrapping.',
+    fullDescription:
+      'A charming handmade pipe cleaner flower bouquet featuring two cute white bunny characters with pink-lined ears and ribbon bows alongside three lavender tulips, a vibrant six-petal purple central flower, and two white daisies. Finished in layered pastel lilac and white wrapping with a purple satin ribbon.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm availability and ordering details',
+      'Enquire directly for pricing and gifting guidance',
+      'Share your preferred occasion and delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Arrangement', value: 'Pipe cleaner tulips, central purple flower, daisies & bunny accents' },
+      { label: 'Presentation', value: 'Pastel lilac & white wrap with purple satin ribbon' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'pastel-pipe-cleaner-flower-accessories',
+    name: 'Pastel Pipe Cleaner Flower Accessories',
+    category: 'Pipe Cleaner Flowers',
+    tags: ['Pipe Cleaner Flowers', 'Pastel Accessories', 'Pearl Loop'],
+    price: undefined,
+    image: '/images/pastel-pipe-cleaner-flower-accessories.jpg',
+    imageAlt:
+      'Pastel pink, peach, lavender, mint green, and sky blue handmade pipe cleaner tulip bud accessories with tiny pearl details and cream pearl-beaded loops',
+    shortDescription:
+      'Handmade pastel pipe cleaner flower bud accessories in soft pink, peach, lavender, mint, and blue tones with tiny pearl accents and beaded loops.',
+    fullDescription:
+      'Charming handmade pipe cleaner floral bud accessories crafted in soft pastel shades of blush pink, peach, lavender, mint green, and sky blue. Each floral piece features green leaf accents, tiny faux pearl details along the petals, and a cream pearl-beaded loop strap.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm colour availability and ordering details',
+      'Enquire directly for pricing and set options',
+      'Share your occasion or gifting requirements when messaging',
+    ],
+    specifications: [
+      { label: 'Design', value: 'Pastel pipe cleaner flower buds with green leaf accents' },
+      { label: 'Strap Detail', value: 'Cream pearl-beaded loop' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'pink-pipe-cleaner-flower-bouquet',
+    name: 'Pink Pipe Cleaner Flower Bouquet',
+    category: 'Pipe Cleaner Flowers',
+    tags: ['Pipe Cleaner Flowers', 'Pink Bouquet', 'Handmade Flower Bouquet'],
+    price: undefined,
+    image: '/images/pink-pipe-cleaner-flower-bouquet.jpg',
+    imageAlt:
+      'Handmade pink pipe cleaner flower bouquet with a six-petal pink lily, three white daisies, green foliage stems, pastel pink wrap, and a sheer pink ribbon bow',
+    shortDescription:
+      'Handmade pink pipe cleaner bouquet showcasing a sculpted pink lily, three white daisies, and green foliage wrapped in soft pastel pink paper.',
+    fullDescription:
+      'An everlasting handmade pipe cleaner flower bouquet centred around a six-petal pink lily with yellow-tipped stamens, paired with three white daisies and textured green foliage stems. Wrapped in soft blush-pink paper with white textured mesh, lacy trim, and a sheer pink ribbon bow.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm availability and ordering details',
+      'Enquire directly for pricing and gifting guidance',
+      'Share your occasion and preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Arrangement', value: 'Pink lily centrepiece, three white daisies & green foliage' },
+      { label: 'Presentation', value: 'Pastel pink wrap, white mesh & sheer pink bow' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
 ];
 
 export const GALLERY_ITEMS = PRODUCTS;
@@ -459,7 +555,7 @@ export function getCollectionByCategory(category: ProductCategory): CollectionIn
 
 export function getCollectionPath(category: ProductCategory): string {
   const collection = getCollectionByCategory(category);
-  return collection ? `/collections/${collection.slug}` : '/#collections';
+  return collection ? (collection.path ?? `/collections/${collection.slug}`) : '/#collections';
 }
 
 export function getProductById(id: string): Product | undefined {

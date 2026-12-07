@@ -228,6 +228,7 @@ const MARQUEE_ITEMS = [
   'Resin Frames',
   'Chocolate Bouquets',
   'Handmade Bouquets',
+  'Pipe Cleaner Flowers',
   'Customised Gifts',
 ];
 

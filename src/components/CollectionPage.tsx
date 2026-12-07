@@ -17,6 +17,29 @@ interface CollectionPageProps {
   onSelectProduct: (product: Product) => void;
 }
 
+const PIPE_CLEANER_FAQS = [
+  {
+    question: 'Where can I order pipe cleaner flowers in Pondicherry?',
+    answer:
+      'You can browse Heaven Eleven’s Pipe Cleaner Flowers collection online and message us on WhatsApp to check current availability, pricing, and ordering details for Pondicherry.',
+  },
+  {
+    question: 'What types of pipe cleaner floral creations are available?',
+    answer:
+      'Our collection includes handmade pipe cleaner flower bouquets such as our Purple Bunny Pipe Cleaner Bouquet and Pink Pipe Cleaner Flower Bouquet, alongside pastel pipe cleaner flower accessories with pearl-beaded loops.',
+  },
+  {
+    question: 'Are pipe cleaner flower bouquets good for birthdays and celebrations?',
+    answer:
+      'Yes. Handmade pipe cleaner bouquets stay vibrant without wilting, making them thoughtful floral gifts for birthdays, celebrations, and special occasions.',
+  },
+  {
+    question: 'How can I check price and availability for a pipe cleaner flower bouquet?',
+    answer:
+      'Select your preferred design and contact Heaven Eleven on WhatsApp (+91 99449 81323) to confirm availability, pricing, and ordering details.',
+  },
+];
+
 export function CollectionPage({
   collection,
   onNavigate,
@@ -24,6 +47,7 @@ export function CollectionPage({
 }: CollectionPageProps) {
   const collectionProducts = PRODUCTS.filter((product) => product.category === collection.id);
   const otherCollections = COLLECTIONS.filter((item) => item.id !== collection.id);
+  const isPipeCleanerCollection = collection.id === 'Pipe Cleaner Flowers';
 
   const whatsappCollectionUrl = buildWhatsAppUrl(
     `Hello Heaven Eleven, I would like to enquire about your ${collection.name} collection.`
@@ -90,9 +114,15 @@ export function CollectionPage({
             </h1>
 
             <p className="text-base sm:text-lg text-[#765B60] leading-relaxed">
-  {collection.description} Explore ready-stock creations from {BRAND_CONFIG.name}.
-  Contact us on WhatsApp to check personalisation options and delivery details.
-</p>
+              {isPipeCleanerCollection ? (
+                collection.description
+              ) : (
+                <>
+                  {collection.description} Explore ready-stock creations from {BRAND_CONFIG.name}.
+                  Contact us on WhatsApp to check personalisation options and delivery details.
+                </>
+              )}
+            </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={whatsappCollectionUrl}
@@ -144,6 +174,85 @@ export function CollectionPage({
           </div>
         </div>
       </section>
+
+      {isPipeCleanerCollection && (
+        <>
+          {/* Pondicherry Editorial Overview */}
+          <section className="py-14 sm:py-20 bg-[#F7D5D2]/20 border-t border-[#EADBD2]">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold">
+                Handmade Floral Gifts Pondicherry
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
+                Pipe Cleaner Flowers &amp; Bouquets in Pondicherry
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base text-[#765B60] leading-relaxed">
+                <p>
+                  Looking for Pipe Cleaner Flowers in Pondicherry? Heaven Eleven curates colourful
+                  pipe cleaner flower bouquets and pastel floral accessories designed as lasting
+                  keepsakes for birthdays, celebrations, and meaningful moments.
+                </p>
+                <p>
+                  Each pipe cleaner flower bouquet pairs soft chenille blooms with boutique paper
+                  wrapping and ribbon accents. You can also explore our{' '}
+                  <a
+                    href={getCollectionPath('Handmade Bouquets')}
+                    onClick={(e) => handleLinkClick(e, getCollectionPath('Handmade Bouquets'))}
+                    className="text-[#713D46] underline decoration-[#C6A15B]/70 underline-offset-4 hover:text-[#3B2328]"
+                  >
+                    Handmade Bouquets
+                  </a>
+                  ,{' '}
+                  <a
+                    href={getCollectionPath('Chocolate Bouquets')}
+                    onClick={(e) => handleLinkClick(e, getCollectionPath('Chocolate Bouquets'))}
+                    className="text-[#713D46] underline decoration-[#C6A15B]/70 underline-offset-4 hover:text-[#3B2328]"
+                  >
+                    Chocolate Bouquets
+                  </a>
+                  , and{' '}
+                  <a
+                    href="/customised-gifts-pondicherry"
+                    onClick={(e) => handleLinkClick(e, '/customised-gifts-pondicherry')}
+                    className="text-[#713D46] underline decoration-[#C6A15B]/70 underline-offset-4 hover:text-[#3B2328]"
+                  >
+                    Customised Gifts in Pondicherry
+                  </a>{' '}
+                  for more celebration gift ideas.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Pipe Cleaner Flowers FAQs */}
+          <section className="py-14 sm:py-20 bg-[#FFF9F5] border-t border-[#EADBD2]">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+                Frequently asked questions
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328] mb-8">
+                Pipe Cleaner Bouquets Pondicherry – FAQs
+              </h2>
+
+              <div className="divide-y divide-[#EADBD2] border-y border-[#EADBD2]">
+                {PIPE_CLEANER_FAQS.map((faq) => (
+                  <details key={faq.question} className="group py-5">
+                    <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-medium text-[#3B2328]">
+                      <span>{faq.question}</span>
+                      <span className="text-[#C6A15B] text-xl transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 pr-8 text-sm text-[#765B60] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Internal Links to Other Collections */}
       <section className="py-12 sm:py-16 bg-[#EADBD2]/30 border-t border-[#EADBD2]">

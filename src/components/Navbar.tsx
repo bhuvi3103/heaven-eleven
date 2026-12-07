@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'Custom Orders', href: '/#custom-orders' },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'About', href: '/#about' },
+  { label: 'Pipe Cleaner Flowers', href: '/pipe-cleaner-flowers-pondicherry' },
   { label: 'Resin Art', href: '/resin-art-pondicherry' },
   { label: 'Customised Gifts', href: '/customised-gifts-pondicherry' },
 ];
@@ -66,13 +67,13 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Primary Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-medium tracking-wide text-[#3B2328] hover:text-[#713D46] transition-colors relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#C6A15B] hover:after:w-full after:transition-all after:duration-300"
+                className="text-xs xl:text-sm font-medium tracking-wide text-[#3B2328] hover:text-[#713D46] transition-colors whitespace-nowrap relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#C6A15B] hover:after:w-full after:transition-all after:duration-300"
               >
                 {link.label}
               </a>
