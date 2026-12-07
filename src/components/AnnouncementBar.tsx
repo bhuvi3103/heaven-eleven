@@ -8,7 +8,7 @@ export function AnnouncementBar() {
   return (
     <div className="bg-[#713D46] text-[#FFF9F5] border-b border-[#C6A15B]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] sm:text-xs tracking-[0.14em] uppercase">
-        <span>Handcrafted &amp; Made to Order</span>
+        <span>Handcrafted Gifts · Ready Stock</span>
         <span className="text-[#C6A15B]" aria-hidden="true">
           ✦
         </span>

@@ -68,7 +68,7 @@ export const COLLECTIONS: CollectionInfo[] = [
       'Delicate gold-toned pendants and lockets preserving real pressed flowers and champagne gold flakes.',
     seoTitle: 'Resin Chains & Botanical Pendants | Heaven Eleven',
     seoDescription:
-      'Discover Heaven Eleven pressed flower resin chains and gold-flake botanical pendant necklaces, handmade to order via WhatsApp.',
+    'Discover Heaven Eleven pressed flower resin chains and gold-flake botanical pendant necklaces, available in ready stock. Enquire via WhatsApp.',
     coverImage: '/images/resin-chain-botanical.jpg',
     coverAlt: 'Heaven Eleven oval pressed floral resin chain pendant on velvet bust',
   },
@@ -94,7 +94,7 @@ export const COLLECTIONS: CollectionInfo[] = [
       'Preserved floral photo frames and scalloped tabletop keepsakes designed to hold your dearest memories.',
     seoTitle: 'Resin Photo Frames & Tabletop Keepsakes | Heaven Eleven',
     seoDescription:
-      'Explore Heaven Eleven preserved floral resin photo frames and scalloped Radha Krishna tabletop frames. Handcrafted to order via WhatsApp.',
+    'Explore Heaven Eleven preserved floral resin photo frames and scalloped Radha Krishna tabletop frames, available in ready stock. Enquire via WhatsApp.',
     coverImage: '/images/resin-photo-frame.jpg',
     coverAlt: 'Heaven Eleven clear resin photo frame with preserved blush roses and gold leaf',
   },
@@ -131,7 +131,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: 'Customised Gifts',
     subtitle: 'Tailored For Milestones',
     description:
-      'Bespoke couple plaques, custom date keepsakes, and made-to-order gifts crafted around your story.',
+    'Explore personalised couple plaques, custom date keepsakes, and ready-stock gifts for meaningful moments and memories.',
     seoTitle: 'Customised Gifts | Heaven Eleven Personalised Resin & Keepsake Gifts',
     seoDescription:
       'Explore Heaven Eleven customised gifts including personalised couple photo resin plaques, custom date keepsakes, and bespoke gifting ordered via WhatsApp.',
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Custom alphabet initial keychains cast in clear resin with pressed pink baby’s breath, champagne gold foil, and sturdy gold clasps.',
     fullDescription:
-      'Personalised resin alphabet keychains crafted to order with real preserved pink blossoms and gleaming gold leaf flakes, finished with a smooth gloss coat and durable gold keyring clasps. Ideal for couple sets, everyday accessories, or curated return gifts.',
+    'Personalised resin alphabet keychains featuring real preserved pink blossoms and gleaming gold leaf flakes, finished with a smooth gloss coat and durable gold keyring clasps. Ideal for couple sets, everyday accessories, or curated return gifts.',
     customisationDetails: [
       'Any alphabet initial (A–Z) or custom heart/circle charm mould',
       'Choice of floral colour, shimmer, or translucent tint',

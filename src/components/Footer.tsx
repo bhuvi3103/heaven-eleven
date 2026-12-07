@@ -64,8 +64,22 @@ export function Footer({ onSelectCategory, onNavigate }: FooterProps) {
           {/* Collections Links */}
           <div className="md:col-span-3 space-y-3.5">
             <h2 className="text-xs uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">
-              Collections
-            </h2>
+  Explore &amp; Collections
+</h2>
+           <div className="space-y-2 text-sm text-[#EADBD2]">
+  <a
+    href="/resin-art-pondicherry"
+    className="block hover:text-[#F7D5D2] transition-colors"
+  >
+    Resin Art in Pondicherry
+  </a>
+  <a
+    href="/customised-gifts-pondicherry"
+    className="block hover:text-[#F7D5D2] transition-colors"
+  >
+    Customised Gifts in Pondicherry
+  </a>
+</div>
             <ul className="grid grid-cols-1 gap-2 text-sm text-[#EADBD2]">
               {COLLECTIONS.map((collection) => (
                 <li key={collection.id}>
@@ -87,7 +101,7 @@ export function Footer({ onSelectCategory, onNavigate }: FooterProps) {
               Order &amp; Connect
             </h2>
             <p className="text-sm text-[#EADBD2] leading-relaxed">
-              Every Heaven Eleven creation is crafted to order. Message us on WhatsApp at{' '}
+              Our creations are available in ready stock. Message us on WhatsApp at{' '}
               <span className="text-[#FFF9F5] font-medium">{BRAND_CONFIG.whatsappDisplay}</span>{' '}
               for pricing, customisation, and delivery dates.
             </p>

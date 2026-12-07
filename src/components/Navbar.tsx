@@ -10,6 +10,8 @@ const NAV_LINKS = [
   { label: 'Custom Orders', href: '/#custom-orders' },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'About', href: '/#about' },
+  { label: 'Resin Art', href: '/resin-art-pondicherry' },
+  { label: 'Customised Gifts', href: '/customised-gifts-pondicherry' },
 ];
 
 interface NavbarProps {

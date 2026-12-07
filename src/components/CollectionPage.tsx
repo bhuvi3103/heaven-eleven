@@ -90,11 +90,9 @@ export function CollectionPage({
             </h1>
 
             <p className="text-base sm:text-lg text-[#765B60] leading-relaxed">
-              {collection.description} Every piece in our {collection.name.toLowerCase()} collection
-              is handcrafted to order by {BRAND_CONFIG.name} and personalised through direct WhatsApp
-              consultation.
-            </p>
-
+  {collection.description} Explore ready-stock creations from {BRAND_CONFIG.name}.
+  Contact us on WhatsApp to check personalisation options and delivery details.
+</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={whatsappCollectionUrl}
