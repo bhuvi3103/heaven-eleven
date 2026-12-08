@@ -10,8 +10,6 @@ const NAV_LINKS = [
   { label: 'Custom Orders', href: '/#custom-orders' },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'About', href: '/#about' },
-  { label: 'Pipe Cleaner Flowers', href: '/pipe-cleaner-flowers-pondicherry' },
-  { label: 'Resin Art', href: '/resin-art-pondicherry' },
   { label: 'Customised Gifts', href: '/customised-gifts-pondicherry' },
 ];
 
@@ -38,12 +36,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#FFF9F5]/95 backdrop-blur-sm border-b border-[#EADBD2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-20 flex items-center justify-between gap-4">
+        <div className="h-20 flex items-center justify-between gap-4 lg:gap-6">
           {/* Brand Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0"
+            className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0 lg:shrink-0"
             aria-label="Heaven Eleven Home"
           >
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#C6A15B]/60 bg-[#F7D5D2] shrink-0 transition-transform duration-300 group-hover:scale-[1.03]">
@@ -67,7 +65,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -81,7 +79,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
               href={BRAND_CONFIG.instagramUrl}
               target="_blank"
@@ -96,7 +94,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
               href={generalWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#713D46] text-[#FFF9F5] text-xs font-medium tracking-[0.08em] uppercase hover:bg-[#5b2f37] transition-colors border border-[#713D46]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#713D46] text-[#FFF9F5] text-xs font-medium tracking-[0.08em] uppercase hover:bg-[#5b2f37] transition-colors border border-[#713D46] whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#F7D5D2]" />
               <span>Order on WhatsApp</span>

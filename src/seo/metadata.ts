@@ -4,6 +4,7 @@ import {
   CollectionInfo,
   PRODUCTS,
   Product,
+  RESIN_COLLECTION_CATEGORIES,
   getCollectionByCategory,
   getCollectionBySlug,
   getCollectionPath,
@@ -161,7 +162,7 @@ export function getRouteSeo(pathname: string): RouteSeoData {
   if (route.type === 'resin-art-pondicherry') {
     const pageUrl = `${BRAND_CONFIG.siteUrl}/resin-art-pondicherry`;
     const resinProducts = PRODUCTS.filter((product) =>
-      ['Resin Art', 'Resin Chains', 'Resin Keychains', 'Resin Frames'].includes(product.category)
+      RESIN_COLLECTION_CATEGORIES.includes(product.category)
     );
 
     const breadcrumbSchema: Record<string, unknown> = {
@@ -188,7 +189,7 @@ export function getRouteSeo(pathname: string): RouteSeoData {
       '@type': 'CollectionPage',
       name: 'Customised Resin Art & Gifts in Pondicherry',
       description:
-        'Explore customised resin art, pressed-floral chains, keychains and frames from Heaven Eleven, an online gifting brand based in Pondicherry.',
+        'Explore customised resin art, handmade resin jewellery, bracelets, earrings, chains, keychains and frames from Heaven Eleven in Pondicherry.',
       url: pageUrl,
       isPartOf: {
         '@type': 'WebSite',
@@ -208,9 +209,9 @@ export function getRouteSeo(pathname: string): RouteSeoData {
     };
 
     return {
-      title: 'Resin Art in Pondicherry | Customised Resin Gifts',
+      title: 'Resin Art & Handmade Resin Jewellery in Pondicherry | Heaven Eleven',
       description:
-        'Explore customised resin art, resin keychains, pressed-floral chains and photo frames in Pondicherry. Browse Heaven Eleven creations and enquire online.',
+        'Explore customised resin art, resin bracelets, resin earrings, resin keychains, pressed-floral chains and photo frames in Pondicherry at Heaven Eleven.',
       canonicalUrl: pageUrl,
       robots: indexRobots,
       ogType: 'website',
@@ -282,7 +283,10 @@ export function getRouteSeo(pathname: string): RouteSeoData {
   if (route.type === 'collection') {
     const { collection } = route;
     const collectionUrl = `${BRAND_CONFIG.siteUrl}${getCollectionPath(collection.id)}`;
-    const productsInCollection = PRODUCTS.filter((p) => p.category === collection.id);
+    const productsInCollection =
+      collection.id === 'Resin Art'
+        ? PRODUCTS.filter((p) => RESIN_COLLECTION_CATEGORIES.includes(p.category))
+        : PRODUCTS.filter((p) => p.category === collection.id);
 
     const breadcrumbSchema: Record<string, unknown> = {
       '@context': 'https://schema.org',
@@ -399,20 +403,30 @@ export function getRouteSeo(pathname: string): RouteSeoData {
         'Personalised alphabet resin keychains with pressed flowers and gold foil. Unique initial gifts and return gifts from Heaven Eleven.',
       'preserved-floral-resin-photo-frame':
         'Floral resin photo frame with preserved blush roses, white flowers and gold leaf. A beautiful keepsake gift from Heaven Eleven.',
-      'scalloped-radha-krishna-resin-frame':
-        'Radha Krishna resin frame with emerald teal details and gold flakes. A distinctive devotional gift from Heaven Eleven, Pondicherry.',
       'polaroid-floral-keepsake-bouquet':
         'Personalised Polaroid bouquet with blush roses and pampas accents. Preserve special memories with Heaven Eleven floral gifts.',
       'ocean-wave-seashell-resin-art':
         'Ocean wave resin art with real seashells, pearls and textured sand. Coastal-inspired home decor from Heaven Eleven, Pondicherry.',
-      'marble-gold-botanical-deer-resin-art':
-        'Marble and gold botanical deer resin art with teal details. An elegant statement decor piece from Heaven Eleven, Pondicherry.',
       'purple-bunny-pipe-cleaner-bouquet':
         'Handmade purple bunny pipe cleaner flower bouquet with lavender tulips, white daisies and pastel lilac wrap from Heaven Eleven, Pondicherry.',
       'pastel-pipe-cleaner-flower-accessories':
         'Pastel handmade pipe cleaner flower bud accessories with pearl accents and beaded loops. Discover floral gifts at Heaven Eleven, Pondicherry.',
       'pink-pipe-cleaner-flower-bouquet':
         'Handmade pink pipe cleaner flower bouquet with a pink lily, white daisies and pastel pink wrap from Heaven Eleven, Pondicherry.',
+      'pressed-daisy-gold-filigree-resin-earrings':
+        'Circular antique-gold filigree resin earrings with pressed daisies, florals, gold flakes and pearl drops from Heaven Eleven in Pondicherry.',
+      'crimson-rose-silver-filigree-resin-earrings':
+        'Oxidised silver filigree resin earrings preserving deep crimson rose petals and gold flakes with silver bead drops at Heaven Eleven, Pondicherry.',
+      'peach-shimmer-daisy-resin-earrings':
+        'Peach shimmer daisy resin earrings in oxidised silver filigree with blush teardrop beads. Handmade resin jewellery in Pondicherry by Heaven Eleven.',
+      'botanical-curved-bar-resin-bracelets':
+        'Curved metallic bar resin bracelets in gold and silver tones with black-backed pressed floral bezels. Handmade resin bracelets in Pondicherry.',
+      'pressed-floral-gold-chain-resin-bracelets':
+        'Delicate gold-chain resin charm bracelets with blue pressed flowers, smoky swirl and crescent moon gold-flake charms from Heaven Eleven, Pondicherry.',
+      'pipe-cleaner-bow-keychains':
+        'Handmade fuzzy pipe cleaner bow keychains with pearl centres and silver keyrings in purple, blue, pink and red from Heaven Eleven, Pondicherry.',
+      'pipe-cleaner-cherry-keychains':
+        'Handmade pipe cleaner cherry keychains with green leaf bows and pearl accents in five shades from Heaven Eleven, Pondicherry.',
     };
 
     return {

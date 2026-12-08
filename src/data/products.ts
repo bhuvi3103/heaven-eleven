@@ -2,11 +2,22 @@ export type ProductCategory =
   | 'Resin Art'
   | 'Resin Chains'
   | 'Resin Keychains'
+  | 'Resin Bracelets'
+  | 'Resin Earrings'
   | 'Resin Frames'
   | 'Chocolate Bouquets'
   | 'Handmade Bouquets'
   | 'Pipe Cleaner Flowers'
   | 'Customised Gifts';
+
+export const RESIN_COLLECTION_CATEGORIES: ProductCategory[] = [
+  'Resin Art',
+  'Resin Chains',
+  'Resin Keychains',
+  'Resin Bracelets',
+  'Resin Earrings',
+  'Resin Frames',
+];
 
 export interface CollectionInfo {
   id: ProductCategory;
@@ -38,6 +49,7 @@ export interface Product {
   imageAlt: string;
   imagePosition?: string;
   imageScaleClass?: string;
+  imageFitClass?: string;
   shortDescription: string;
   fullDescription: string;
   customisationDetails: string[];
@@ -55,12 +67,13 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: 'Resin Art',
     subtitle: 'Hand-Poured Keepsakes',
     description:
-      'Ocean-wave plaques, marbled botanical decor, and coastal shell pieces poured by hand in luminous resin.',
+      'Ocean-wave plaques and coastal shell pieces poured by hand in luminous resin.',
     seoTitle: 'Resin Art | Heaven Eleven Handcrafted Resin Keepsakes',
     seoDescription:
-      'Explore handcrafted Heaven Eleven resin art including ocean wave seashell plaques and marble gold botanical decor. Personalised and ordered via WhatsApp.',
-    coverImage: '/images/botanical-deer-resin-art.jpg',
-    coverAlt: 'Heaven Eleven marble and gold botanical deer resin art piece',
+      'Explore handcrafted Heaven Eleven resin art including ocean wave seashell plaques. Personalised and ordered via WhatsApp.',
+    coverImage: '/images/ocean-wave-resin-plaque.jpg',
+    coverAlt:
+      'Round ocean-themed resin art plaque on wooden easel with cobalt waves, seashells, pearls, pebbles, and sand lettering',
   },
   {
     id: 'Resin Chains',
@@ -82,11 +95,39 @@ export const COLLECTIONS: CollectionInfo[] = [
     subtitle: 'Initials & Floral Charms',
     description:
       'Custom alphabet initials and charm keychains filled with preserved blooms, shimmer, and gold hardware.',
-    seoTitle: 'Resin Keychains | Heaven Eleven Custom Initial & Floral Keychains',
+    seoTitle: 'Resin Keychains in Pondicherry | Custom Initial & Floral Keychains – Heaven Eleven',
     seoDescription:
-      'Shop personalised Heaven Eleven resin keychains with real pressed flowers, alphabet initials, and gold-leaf flakes. Customised and ordered via WhatsApp.',
+      'Shop personalised resin keychains in Pondicherry at Heaven Eleven with real pressed flowers, alphabet initials, and gold-leaf flakes. Customised and ordered via WhatsApp.',
     coverImage: '/images/resin-keychain-floral.jpg',
     coverAlt: 'Heaven Eleven custom pressed floral alphabet resin keychains',
+  },
+  {
+    id: 'Resin Bracelets',
+    slug: 'resin-bracelets',
+    name: 'Resin Bracelets',
+    subtitle: 'Delicate Wrist Keepsakes',
+    description:
+      'Handcrafted resin bracelets preserving real pressed flowers, gold-leaf flakes, and minimalist charm accents for everyday wear and gifting.',
+    seoTitle: 'Resin Bracelets in Pondicherry | Handmade Resin Jewellery – Heaven Eleven',
+    seoDescription:
+      'Explore handmade resin bracelets in Pondicherry at Heaven Eleven, featuring pressed floral bezels and gold-flake resin charms. Enquire via WhatsApp.',
+    coverImage: '/images/pressed-floral-gold-chain-resin-bracelets.jpg',
+    coverAlt:
+      'Five delicate gold-chain resin charm bracelets featuring sky-blue pressed flowers, smoky swirl, and crescent moon gold-flake charms',
+  },
+  {
+    id: 'Resin Earrings',
+    slug: 'resin-earrings',
+    name: 'Resin Earrings',
+    subtitle: 'Floral Statement Drops',
+    description:
+      'Circular filigree resin drop earrings preserving pressed daisies, crimson rose petals, and gold-leaf flakes with pearl and bead accents.',
+    seoTitle: 'Resin Earrings in Pondicherry | Handmade Resin Jewellery – Heaven Eleven',
+    seoDescription:
+      'Shop handmade resin earrings in Pondicherry at Heaven Eleven, crafted with pressed daisies, rose petals, gold flakes, and pearl or bead drops. Enquire via WhatsApp.',
+    coverImage: '/images/pressed-daisy-gold-filigree-resin-earrings.jpg',
+    coverAlt:
+      'Circular antique-gold filigree resin drop earrings with pressed white daisies, pink and orange blooms, gold flakes, and white pearl drops',
   },
   {
     id: 'Resin Frames',
@@ -94,10 +135,10 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: 'Resin Frames',
     subtitle: 'Framed Memories',
     description:
-      'Preserved floral photo frames and scalloped tabletop keepsakes designed to hold your dearest memories.',
+      'Preserved floral photo frames and tabletop keepsakes designed to hold your dearest memories.',
     seoTitle: 'Resin Photo Frames & Tabletop Keepsakes | Heaven Eleven',
     seoDescription:
-    'Explore Heaven Eleven preserved floral resin photo frames and scalloped Radha Krishna tabletop frames, available in ready stock. Enquire via WhatsApp.',
+      'Explore Heaven Eleven preserved floral resin photo frames, available in ready stock. Enquire via WhatsApp.',
     coverImage: '/images/resin-photo-frame.jpg',
     coverAlt: 'Heaven Eleven clear resin photo frame with preserved blush roses and gold leaf',
   },
@@ -354,33 +395,6 @@ export const PRODUCTS: Product[] = [
     featured: false,
   },
   {
-    id: 'scalloped-radha-krishna-resin-frame',
-    name: 'Scalloped Gold-Flake Radha Krishna Resin Frame',
-    category: 'Resin Frames',
-    tags: ['Devotional', 'Festive Gift', 'Tabletop Keepsake'],
-    price: undefined,
-    image: '/images/radha-krishna-resin-frame.jpg',
-    imageAlt:
-      'Scalloped teal and gold-flake resin tabletop frame featuring Radha Krishna artwork and a peacock feather on a matching scalloped base',
-    shortDescription:
-      'Scalloped emerald-teal and gold-flake resin tabletop frame featuring Radha Krishna and a peacock feather on a matching scalloped stand.',
-    fullDescription:
-      'A serene devotional keepsake cast in a scalloped silhouette with translucent emerald-teal edges and suspended gold flakes. Features luminous Radha Krishna artwork accented by a delicate peacock feather, paired with a custom-fitted scalloped resin base.',
-    customisationDetails: [
-      'Choice of translucent border tint and gold-flake shimmer',
-      'Matching scalloped resin base included',
-      'Optional personalised message card for festive gifting',
-    ],
-    specifications: [
-      { label: 'Finish', value: 'Scalloped clear & emerald resin with gold-flake border' },
-      { label: 'Base', value: 'Detachable matching scalloped resin stand' },
-      { label: 'Dimensions', value: 'Available on enquiry' },
-      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
-      { label: 'Availability', value: 'Ready stock' },
-    ],
-    featured: false,
-  },
-  {
     id: 'polaroid-floral-keepsake-bouquet',
     name: 'Personalised Polaroid & Blush Rose Bouquet',
     category: 'Handmade Bouquets',
@@ -430,33 +444,6 @@ export const PRODUCTS: Product[] = [
     specifications: [
       { label: 'Medium', value: 'Multi-layer tinted epoxy resin & natural shells' },
       { label: 'Display', value: 'Wooden easel stand included' },
-      { label: 'Dimensions', value: 'Available on enquiry' },
-      { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
-      { label: 'Availability', value: 'Ready stock' },
-    ],
-    featured: false,
-  },
-  {
-    id: 'marble-gold-botanical-deer-resin-art',
-    name: 'Marble & Gold Botanical Deer Resin Art',
-    category: 'Resin Art',
-    tags: ['Luxury Decor', 'Housewarming', 'Statement Piece'],
-    price: undefined,
-    image: '/images/botanical-deer-resin-art.jpg',
-    imageAlt:
-      'Gold-rimmed circular resin art featuring white-grey marble, deep teal ginkgo leaves, golden deer figurines, and metallic accents',
-    shortDescription:
-      'Gold-rimmed circular resin statement piece blending marbled stone swirls, deep teal botanical motifs, and golden deer details.',
-    fullDescription:
-      'An editorial decor accent crafted with rich contrasts: soft grey-and-ivory marble resin meets deep teal botanical leaf patterns, warm terracotta geometric accents, suspended metallic gold orbs, and sculpted golden deer silhouettes enclosed in a sleek gold rim.',
-    customisationDetails: [
-      'Custom colour palette adjustments on request',
-      'Optional back-plate dedication or housewarming tag',
-      'Protective gift packaging for safe delivery',
-    ],
-    specifications: [
-      { label: 'Frame', value: 'Circular metallic gold-toned rim' },
-      { label: 'Style', value: 'Marble, botanical inlay & sculpted metallic motifs' },
       { label: 'Dimensions', value: 'Available on enquiry' },
       { label: 'Crafting Time', value: 'Confirmed on WhatsApp' },
       { label: 'Availability', value: 'Ready stock' },
@@ -536,6 +523,197 @@ export const PRODUCTS: Product[] = [
     specifications: [
       { label: 'Arrangement', value: 'Pink lily centrepiece, three white daisies & green foliage' },
       { label: 'Presentation', value: 'Pastel pink wrap, white mesh & sheer pink bow' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'pressed-daisy-gold-filigree-resin-earrings',
+    name: 'Pressed Daisy & Pearl Gold Filigree Resin Earrings',
+    category: 'Resin Earrings',
+    tags: ['Resin Earrings', 'Pressed Flowers', 'Pearl Drops'],
+    price: undefined,
+    image: '/images/pressed-daisy-gold-filigree-resin-earrings.jpg',
+    imageAlt:
+      'Pair of circular antique-gold-toned filigree resin drop earrings with pressed white daisies, pink and orange blooms, baby’s breath, gold flakes, and white pearl drops',
+    shortDescription:
+      'Antique-gold-toned circular filigree drop earrings with clear resin centres preserving pressed daisies, colourful florals, gold flakes, and pearl drops.',
+    fullDescription:
+      'A statement pair of circular antique-gold-toned filigree drop earrings featuring crystal-clear resin centres filled with pressed white daisies, delicate pink and orange blooms, baby’s breath sprigs, and shimmering gold-leaf flakes. Finished with circular filigree studs and a cascading row of white pearl drops along the lower rim.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm current availability and ordering details',
+      'Enquire directly for pricing and gifting guidance',
+      'Share your occasion or preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Style', value: 'Circular filigree stud-and-drop resin earrings' },
+      { label: 'Design', value: 'Clear resin with pressed daisies, florals & gold flakes' },
+      { label: 'Finish & Accents', value: 'Antique-gold-toned metalwork & white pearl drops' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'crimson-rose-silver-filigree-resin-earrings',
+    name: 'Crimson Rose Petal Silver Filigree Resin Earrings',
+    category: 'Resin Earrings',
+    tags: ['Resin Earrings', 'Rose Petals', 'Oxidised Silver'],
+    price: undefined,
+    image: '/images/crimson-rose-silver-filigree-resin-earrings.jpg',
+    imageAlt:
+      'Pair of circular oxidised silver-toned filigree resin drop earrings filled with deep crimson rose petals, gold flakes, and silver bead drops',
+    imageFitClass: 'object-contain',
+    shortDescription:
+      'Oxidised silver-toned circular filigree drop earrings featuring deep crimson pressed rose petals, gold flakes, and silver bead drops.',
+    fullDescription:
+      'Bold and timeless circular oxidised silver-toned filigree drop earrings showcasing deep crimson-red pressed rose petals suspended in clear resin with flecks of gold leaf. Completed with patterned circular studs and delicate silver bead drops bordering the lower edge.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm current availability and ordering details',
+      'Enquire directly for pricing and gifting guidance',
+      'Share your occasion or preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Style', value: 'Circular filigree stud-and-drop resin earrings' },
+      { label: 'Design', value: 'Clear resin with deep crimson rose petals & gold flakes' },
+      { label: 'Finish & Accents', value: 'Oxidised silver-toned filigree & silver bead drops' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'peach-shimmer-daisy-resin-earrings',
+    name: 'Peach Shimmer Daisy Silver Filigree Resin Earrings',
+    category: 'Resin Earrings',
+    tags: ['Resin Earrings', 'Daisy', 'Pastel Drops'],
+    price: undefined,
+    image: '/images/peach-shimmer-daisy-resin-earrings.jpg',
+    imageAlt:
+      'Pair of circular oxidised silver-toned filigree resin drop earrings with shimmering peach-pink resin, a central white pressed daisy, and peach teardrop bead drops',
+    shortDescription:
+      'Oxidised silver-toned circular filigree drop earrings with shimmering peach-pink resin, a central white daisy, and peach teardrop beads.',
+    fullDescription:
+      'Soft, luminous circular oxidised silver-toned filigree drop earrings crafted with pearlescent peach-pink resin enclosing a whole pressed white daisy at the centre. Detailed with patterned circular studs and a row of translucent peach-blush teardrop bead drops.',
+    customisationDetails: [
+      'Contact us on WhatsApp to confirm current availability and ordering details',
+      'Enquire directly for pricing and gifting guidance',
+      'Share your occasion or preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Style', value: 'Circular filigree stud-and-drop resin earrings' },
+      { label: 'Design', value: 'Shimmering peach-pink resin with central pressed white daisy' },
+      { label: 'Finish & Accents', value: 'Oxidised silver-toned filigree & peach teardrop bead drops' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'botanical-curved-bar-resin-bracelets',
+    name: 'Pressed Floral Curved-Bar Resin Bracelets',
+    category: 'Resin Bracelets',
+    tags: ['Resin Bracelets', 'Pressed Flowers', 'Minimalist Jewellery'],
+    price: undefined,
+    image: '/images/botanical-curved-bar-resin-bracelets.jpg',
+    imageAlt:
+      'Two curved metallic bar resin bracelets in gold and silver tones featuring black-backed circular bezels with white baby’s breath and yellow pressed petals',
+    shortDescription:
+      'Curved metallic bar bracelets in gold and silver tones with black-backed circular resin bezels preserving white baby’s breath or yellow blooms.',
+    fullDescription:
+      'Sleek curved bar resin bracelets pairing structured metallic wrist bars and adjustable extender chains with round black-backed resin centrepieces. Available in two distinct botanical designs: a gold-toned bracelet preserving delicate white baby’s breath clusters and a silver-toned bracelet framing vibrant yellow flower petals.',
+    customisationDetails: [
+      'Enquire on WhatsApp for available finishes (gold-toned or silver-toned)',
+      'Contact us to confirm pricing, current stock, and ordering details',
+      'Share your preferred style and delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Style', value: 'Curved metallic bar bracelet with lobster clasp & extender chain' },
+      { label: 'Designs', value: 'White baby’s breath (gold-toned) & yellow petals (silver-toned)' },
+      { label: 'Centrepiece', value: 'Round black-backed botanical resin bezel' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: false,
+  },
+  {
+    id: 'pressed-floral-gold-chain-resin-bracelets',
+    name: 'Pressed Floral & Moon Charm Gold-Chain Resin Bracelets',
+    category: 'Resin Bracelets',
+    tags: ['Resin Bracelets', 'Gold Chain', 'Botanical Charms'],
+    price: undefined,
+    image: '/images/pressed-floral-gold-chain-resin-bracelets.jpg',
+    imageAlt:
+      'Five delicate gold-chain resin charm bracelets featuring sky-blue pressed flowers, smoky black swirl, and crescent moon gold-flake charms in round, hexagon, and heart bezels',
+    shortDescription:
+      'Dainty gold-chain resin charm bracelets featuring sky-blue pressed flowers, smoky ink swirls, and crescent moon gold-flake charms.',
+    fullDescription:
+      'Delicate gold-toned link-chain bracelets centred around miniature geometric and celestial resin charms. Featured designs include round, hexagon, and heart bezels preserving sky-blue flowers with gold-leaf flakes, alongside a smoky black-and-clear hexagon charm and a black-and-gold crescent moon charm.',
+    customisationDetails: [
+      'Enquire on WhatsApp to check available charm shapes and designs',
+      'Contact us to confirm pricing, stock availability, and gifting options',
+      'Share your preferred charm motif and delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Style', value: 'Delicate gold-toned link chain bracelet with resin charm' },
+      { label: 'Charm Shapes', value: 'Round, hexagon, crescent moon & heart designs' },
+      { label: 'Details', value: 'Sky-blue pressed flowers, smoky swirl & gold-leaf flakes' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'pipe-cleaner-bow-keychains',
+    name: 'Pipe Cleaner Bow Keychains',
+    category: 'Pipe Cleaner Flowers',
+    tags: ['Keychains', 'Pipe Cleaner', 'Bow Charm'],
+    price: undefined,
+    image: '/images/pipe-cleaner-bow-keychains.jpg',
+    imageAlt:
+      'Four handmade fuzzy pipe cleaner bow keychains in purple, sky blue, pastel pink, and red with white pearl centres and silver keyrings',
+    imageFitClass: 'object-contain',
+    shortDescription:
+      'Handmade fuzzy pipe cleaner bow keychains with curly ribbon tails, white pearl centres, and silver keyrings in purple, blue, pink, and red.',
+    fullDescription:
+      'Playful handmade bow keychains crafted from soft fuzzy pipe cleaners with spiralled ribbon tails and a dainty white pearl bead tucked at the centre of each bow. Fitted onto silver-toned link chains and split keyrings, showcased in purple, sky blue, pastel pink, and bright red shades.',
+    customisationDetails: [
+      'Enquire on WhatsApp to check available colour options (purple, sky blue, pastel pink, red)',
+      'Contact us directly for pricing, bulk return-gift enquiries, and ordering details',
+      'Share your occasion and preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Craft', value: 'Handmade fuzzy pipe cleaner bow with curly tails & pearl centre' },
+      { label: 'Colours Shown', value: 'Purple, sky blue, pastel pink & red' },
+      { label: 'Hardware', value: 'Silver-toned split keyring with link chain' },
+      { label: 'Availability', value: 'Contact us to order' },
+      { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'pipe-cleaner-cherry-keychains',
+    name: 'Pipe Cleaner Cherry Keychains',
+    category: 'Pipe Cleaner Flowers',
+    tags: ['Keychains', 'Pipe Cleaner', 'Cherry Charm'],
+    price: undefined,
+    image: '/images/pipe-cleaner-cherry-keychains.jpg',
+    imageAlt:
+      'Five handmade pipe cleaner cherry keychains in crimson, pink, purple, sky blue, and yellow with green leaf bows, pearl accents, and silver keyrings',
+    shortDescription:
+      'Cute handmade pipe cleaner cherry keychains topped with green leaf bows, pearl centres, and silver keyrings in five vibrant shades.',
+    fullDescription:
+      'Charming handmade double-cherry keychains sculpted from coiled fuzzy pipe cleaners and topped with a green leaf bow accented by a small white pearl bead. Attached to silver-toned split keyrings, available in cheerful crimson-pink, pastel pink, lavender purple, sky blue, and sunny yellow.',
+    customisationDetails: [
+      'Enquire on WhatsApp to check available colour shades (crimson, pink, purple, blue, yellow)',
+      'Contact us directly for pricing, return-gift orders, and availability',
+      'Share your occasion and preferred delivery timeline when messaging',
+    ],
+    specifications: [
+      { label: 'Craft', value: 'Handmade coiled pipe cleaner cherries with green bow & pearl accent' },
+      { label: 'Colours Shown', value: 'Crimson, pastel pink, lavender purple, sky blue & yellow' },
+      { label: 'Hardware', value: 'Silver-toned split keyring with link chain' },
       { label: 'Availability', value: 'Contact us to order' },
       { label: 'Ordering', value: 'Enquire via WhatsApp for details' },
     ],

@@ -16,6 +16,8 @@ const giftCategories: ProductCategory[] = [
   'Chocolate Bouquets',
   'Resin Frames',
   'Resin Keychains',
+  'Resin Bracelets',
+  'Resin Earrings',
   'Resin Chains',
   'Resin Art',
 ];

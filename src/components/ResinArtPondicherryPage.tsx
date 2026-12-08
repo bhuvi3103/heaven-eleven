@@ -3,6 +3,7 @@ import { BRAND_CONFIG, buildWhatsAppUrl } from '../config/brand';
 import {
   PRODUCTS,
   Product,
+  RESIN_COLLECTION_CATEGORIES,
   getCollectionPath,
 } from '../data/products';
 import { ProductCard } from './ProductCard';
@@ -13,12 +14,7 @@ interface ResinArtPondicherryPageProps {
   onSelectProduct: (product: Product) => void;
 }
 
-const resinCategories = [
-  'Resin Art',
-  'Resin Chains',
-  'Resin Keychains',
-  'Resin Frames',
-] as const;
+const resinCategories = RESIN_COLLECTION_CATEGORIES;
 
 const faqs = [
   {
@@ -42,9 +38,9 @@ const faqs = [
       'Prices depend on the design and customisation requested. Select a product and contact Heaven Eleven through WhatsApp for a quotation.',
   },
   {
-    question: 'What types of customised resin gifts are available?',
+    question: 'What types of handmade resin jewellery and gifts are available?',
     answer:
-      'Explore pressed-floral resin chains, alphabet keychains, preserved-flower photo frames, couple photo resin plaques and decorative resin art. Contact Heaven Eleven to confirm availability and personalisation options.',
+      'Explore pressed-floral resin chains, resin bracelets, resin earrings, alphabet keychains, preserved-flower photo frames, couple photo resin plaques and decorative resin art. Contact Heaven Eleven to confirm availability and personalisation options.',
   },
   {
     question: 'Can I order resin gifts online?',
@@ -101,9 +97,9 @@ export function ResinArtPondicherryPage({
             </h1>
 
             <p className="text-base sm:text-lg text-[#765B60] leading-relaxed">
-              Looking for customised resin gifts in Pondicherry? Explore Heaven Eleven’s
-              handmade resin art, pressed-flower jewellery, alphabet keychains,
-              personalised photo frames and keepsakes. Browse the designs online
+              Looking for customised resin gifts or handmade resin jewellery in Pondicherry? Explore
+              Heaven Eleven’s resin art, pressed-flower chains, resin bracelets, resin earrings,
+              alphabet keychains, personalised photo frames and keepsakes. Browse the designs online
               and contact us to discuss your gifting requirements.
             </p>
 
@@ -138,10 +134,10 @@ export function ResinArtPondicherryPage({
               Resin Creations by Heaven Eleven
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#765B60] leading-relaxed">
-              Discover ocean-wave seashell art, botanical resin decor, pressed-rose
-              pendants, floral alphabet keychains and preserved-flower photo frames.
-              Explore our current product collection and enquire about availability
-              and personalisation options.
+              Discover ocean-wave seashell art, pressed-flower resin bracelets, filigree resin
+              earrings, botanical pendants, floral alphabet keychains and preserved-flower photo
+              frames. Explore our current product collection and enquire about availability and
+              personalisation options.
             </p>
           </div>
 
@@ -168,16 +164,15 @@ export function ResinArtPondicherryPage({
               Find a Resin Gift That Holds a Memory
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#765B60] leading-relaxed">
-              Explore personalised resin gifts for birthdays, anniversaries and
-              meaningful celebrations. Our collection includes pressed-floral resin
-              chains, alphabet keychains, preserved-rose photo frames, couple photo
-              and floral resin plaques, and decorative ocean-inspired and botanical
-              resin art. Contact Heaven Eleven to discuss available designs and
-              customisation possibilities.
+              Explore personalised resin gifts and handmade resin jewellery for birthdays,
+              anniversaries and meaningful celebrations. Our collection includes pressed-floral
+              resin chains, resin bracelets, resin earrings, alphabet keychains, preserved-rose photo
+              frames, couple photo plaques and decorative coastal resin art. Contact Heaven Eleven to
+              discuss available designs and customisation possibilities.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
             {resinCategories.map((category) => (
               <a
                 key={category}

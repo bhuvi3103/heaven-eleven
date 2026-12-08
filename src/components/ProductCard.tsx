@@ -47,6 +47,7 @@ export function ProductCard({ product, onSelectProduct, onNavigate }: ProductCar
           alt={product.imageAlt}
           imagePosition={product.imagePosition}
           imageScaleClass={product.imageScaleClass}
+          imageFitClass={product.imageFitClass}
           aspectClass="aspect-[4/5]"
         />
       </a>

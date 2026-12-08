@@ -36,8 +36,9 @@ export function GallerySection({ onSelectProduct, onNavigate }: GallerySectionPr
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#765B60] max-w-md leading-relaxed">
-              Explore our signature resin art, pressed floral chains, alphabet keychains, resin
-              frames, and chocolate bouquets — select any piece to view details or customise.
+              Explore our signature resin art, pressed floral jewellery, keychains, resin frames,
+              pipe cleaner creations, and chocolate bouquets — select any piece to view details or
+              customise.
             </p>
           </div>
         </Reveal>
@@ -56,7 +57,7 @@ export function GallerySection({ onSelectProduct, onNavigate }: GallerySectionPr
                     src={item.image}
                     alt={item.imageAlt}
                     loading="lazy"
-                    className={`w-full h-full object-cover ${item.imageScaleClass ?? ''} transition-transform duration-700 ease-out group-hover:scale-[1.06]`}
+                    className={`w-full h-full ${item.imageFitClass ?? 'object-cover'} ${item.imagePosition ?? 'object-center'} ${item.imageScaleClass ?? ''} transition-transform duration-700 ease-out group-hover:scale-[1.06]`}
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3B2328]/85 via-[#3B2328]/40 to-transparent p-5 pt-16 flex items-end justify-between gap-3">
                     <div>

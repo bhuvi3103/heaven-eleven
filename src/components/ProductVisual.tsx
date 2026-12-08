@@ -5,6 +5,7 @@ interface ProductVisualProps {
   alt: string;
   imagePosition?: string;
   imageScaleClass?: string;
+  imageFitClass?: string;
   aspectClass?: string;
   className?: string;
   loading?: 'eager' | 'lazy';
@@ -19,6 +20,7 @@ export function ProductVisual({
   alt,
   imagePosition = 'object-center',
   imageScaleClass = '',
+  imageFitClass = 'object-cover',
   aspectClass = 'aspect-[4/5]',
   className = '',
   loading = 'lazy',
@@ -31,7 +33,7 @@ export function ProductVisual({
         alt={alt}
         loading={loading}
         fetchPriority={fetchPriority}
-        className={`w-full h-full object-cover ${imagePosition} ${imageScaleClass} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
+        className={`w-full h-full ${imageFitClass} ${imagePosition} ${imageScaleClass} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
       />
     </div>
   );

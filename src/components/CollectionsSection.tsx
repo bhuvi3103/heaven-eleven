@@ -44,13 +44,14 @@ export function CollectionsSection({
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#765B60] max-w-md leading-relaxed">
-              Eight thoughtful gifting lines crafted by hand — from pressed botanical resin chains
-              and frames to pipe cleaner flowers, luxury chocolate bouquets, and custom keepsakes.
+              Ten thoughtful gifting lines crafted by hand — from pressed botanical resin jewellery,
+              keychains and frames to pipe cleaner flowers, luxury chocolate bouquets, and custom
+              keepsakes.
             </p>
           </div>
         </Reveal>
 
-        {/* Balanced 4 + 4 Editorial Collection Grid */}
+        {/* Editorial Collection Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
           {COLLECTIONS.map((collection, index) => {
             const colSpanClass = 'lg:col-span-3';

@@ -225,6 +225,8 @@ const MARQUEE_ITEMS = [
   'Resin Art',
   'Resin Chains',
   'Resin Keychains',
+  'Resin Bracelets',
+  'Resin Earrings',
   'Resin Frames',
   'Chocolate Bouquets',
   'Handmade Bouquets',

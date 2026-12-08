@@ -6,6 +6,7 @@ import {
   CollectionInfo,
   PRODUCTS,
   Product,
+  RESIN_COLLECTION_CATEGORIES,
   getCollectionPath,
 } from '../data/products';
 import { CornerChainSwag } from './BoutiqueGraphics';
@@ -26,7 +27,7 @@ const PIPE_CLEANER_FAQS = [
   {
     question: 'What types of pipe cleaner floral creations are available?',
     answer:
-      'Our collection includes handmade pipe cleaner flower bouquets such as our Purple Bunny Pipe Cleaner Bouquet and Pink Pipe Cleaner Flower Bouquet, alongside pastel pipe cleaner flower accessories with pearl-beaded loops.',
+      'Our collection includes handmade pipe cleaner flower bouquets such as our Purple Bunny Pipe Cleaner Bouquet and Pink Pipe Cleaner Flower Bouquet, alongside pastel pipe cleaner flower accessories and handmade bow and cherry keychains.',
   },
   {
     question: 'Are pipe cleaner flower bouquets good for birthdays and celebrations?',
@@ -45,8 +46,15 @@ export function CollectionPage({
   onNavigate,
   onSelectProduct,
 }: CollectionPageProps) {
-  const collectionProducts = PRODUCTS.filter((product) => product.category === collection.id);
+  const isResinArtHub = collection.id === 'Resin Art';
+  const isResinCategory = RESIN_COLLECTION_CATEGORIES.includes(collection.id);
+  const collectionProducts = isResinArtHub
+    ? PRODUCTS.filter((product) => RESIN_COLLECTION_CATEGORIES.includes(product.category))
+    : PRODUCTS.filter((product) => product.category === collection.id);
   const otherCollections = COLLECTIONS.filter((item) => item.id !== collection.id);
+  const resinSubCollections = COLLECTIONS.filter(
+    (item) => RESIN_COLLECTION_CATEGORIES.includes(item.id) && item.id !== 'Resin Art'
+  );
   const isPipeCleanerCollection = collection.id === 'Pipe Cleaner Flowers';
 
   const whatsappCollectionUrl = buildWhatsAppUrl(
@@ -140,6 +148,15 @@ export function CollectionPage({
               >
                 <span>Request Custom Order</span>
               </a>
+              {isResinCategory && (
+                <a
+                  href="/resin-art-pondicherry"
+                  onClick={(e) => handleLinkClick(e, '/resin-art-pondicherry')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#EADBD2] bg-[#FFF9F5] text-[#3B2328] text-xs uppercase tracking-[0.14em] font-medium hover:border-[#C6A15B] transition-colors"
+                >
+                  <span>Resin Art Pondicherry Guide</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -161,6 +178,24 @@ export function CollectionPage({
               <span>Full Catalogue</span>
             </a>
           </div>
+
+          {isResinArtHub && (
+            <div className="flex flex-wrap items-center gap-2.5 mb-8">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[#765B60] font-semibold mr-1">
+                Browse Resin Categories:
+              </span>
+              {resinSubCollections.map((sub) => (
+                <a
+                  key={sub.id}
+                  href={getCollectionPath(sub.id)}
+                  onClick={(e) => handleLinkClick(e, getCollectionPath(sub.id))}
+                  className="px-4 py-2 rounded-full border border-[#EADBD2] bg-[#FFF9F5] text-xs font-medium text-[#713D46] hover:border-[#C6A15B] hover:bg-[#F7D5D2]/30 transition-colors"
+                >
+                  {sub.name}
+                </a>
+              ))}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {collectionProducts.map((product) => (

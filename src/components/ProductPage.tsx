@@ -5,6 +5,7 @@ import {
   CollectionInfo,
   PRODUCTS,
   Product,
+  RESIN_COLLECTION_CATEGORIES,
   getCollectionPath,
 } from '../data/products';
 import { ProductVisual } from './ProductVisual';
@@ -31,8 +32,16 @@ export function ProductPage({
     customNote,
   });
 
+  const isResinProduct = RESIN_COLLECTION_CATEGORIES.includes(product.category);
   const relatedProducts = PRODUCTS.filter((item) => item.id !== product.id)
-    .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+    .sort((a, b) => {
+      const score = (item: Product) => {
+        if (item.category === product.category) return 2;
+        if (isResinProduct && RESIN_COLLECTION_CATEGORIES.includes(item.category)) return 1;
+        return 0;
+      };
+      return score(b) - score(a);
+    })
     .slice(0, 3);
 
   const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -89,6 +98,7 @@ export function ProductPage({
                   alt={product.imageAlt}
                   imagePosition={product.imagePosition}
                   imageScaleClass={product.imageScaleClass}
+                  imageFitClass={product.imageFitClass}
                   aspectClass="aspect-[4/5]"
                   loading="eager"
                   fetchPriority="high"
