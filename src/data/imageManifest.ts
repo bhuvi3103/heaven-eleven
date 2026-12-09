@@ -162,6 +162,7 @@ export const IMAGE_MANIFEST: Record<string, ImageAssetMeta> = {
     "widths": [
       260,
       400,
+      600,
       747
     ]
   },
@@ -171,6 +172,7 @@ export const IMAGE_MANIFEST: Record<string, ImageAssetMeta> = {
     "widths": [
       320,
       480,
+      600,
       747
     ]
   },

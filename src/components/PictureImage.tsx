@@ -12,7 +12,7 @@ interface PictureImageProps {
   sizes?: string;
 }
 
-const DEFAULT_SIZES = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px';
+const DEFAULT_SIZES = '(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 380px';
 
 /**
  * Serves optimized responsive WebP photography with JPEG fallback, dimensions, and async decoding.
