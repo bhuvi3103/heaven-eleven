@@ -52,7 +52,7 @@ export function ProductCatalogue({
         {/* Heading */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#85662B] font-semibold">
               Handcrafted Catalogue
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">
@@ -70,7 +70,7 @@ export function ProductCatalogue({
               onChange={(e) => onSearchChange(e.target.value.slice(0, INPUT_LIMITS.searchQuery))}
               placeholder="Search resin art, bouquets, gifts..."
               aria-label="Search products"
-              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60]/70 focus:outline-none focus:border-[#C6A15B] transition-colors"
+              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B] transition-colors"
             />
           </div>
         </div>

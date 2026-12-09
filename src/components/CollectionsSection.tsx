@@ -36,7 +36,7 @@ export function CollectionsSection({
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
             <div className="max-w-2xl">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#85662B] font-semibold">
                 Curated Categories
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">
@@ -85,7 +85,7 @@ export function CollectionsSection({
 
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#85662B] font-semibold">
                         {collection.subtitle}
                       </span>
                       <h3 className="font-serif text-2xl font-medium text-[#3B2328] mt-1">

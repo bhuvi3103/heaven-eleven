@@ -127,15 +127,15 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
               <h3 className="font-serif text-xl text-[#713D46]">How Custom Ordering Works</h3>
               <ol className="space-y-3 text-sm text-[#765B60]">
                 <li className="flex gap-3">
-                  <span className="font-serif text-base font-semibold text-[#C6A15B]">01.</span>
+                  <span className="font-serif text-base font-semibold text-[#85662B]">01.</span>
                   <span>Choose your gift category, occasion, and preferred delivery date.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-serif text-base font-semibold text-[#C6A15B]">02.</span>
+                  <span className="font-serif text-base font-semibold text-[#85662B]">02.</span>
                   <span>Describe names, colours, florals, or photo ideas you wish to include.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-serif text-base font-semibold text-[#C6A15B]">03.</span>
+                  <span className="font-serif text-base font-semibold text-[#85662B]">03.</span>
                   <span>
                     Send the generated enquiry on WhatsApp ({BRAND_CONFIG.whatsappDisplay}) to confirm pricing, photos, and timeline.
                   </span>
@@ -155,7 +155,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                     htmlFor="custom-name"
                     className="block text-xs uppercase tracking-[0.14em] text-[#713D46] font-semibold mb-2"
                   >
-                    Your Name <span className="text-[#C6A15B]">*</span>
+                    Your Name <span className="text-[#85662B]">*</span>
                   </label>
                   <input
                     id="custom-name"
@@ -165,7 +165,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60]/60 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                   />
                 </div>
 
@@ -174,13 +174,13 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                     htmlFor="custom-category"
                     className="block text-xs uppercase tracking-[0.14em] text-[#713D46] font-semibold mb-2"
                   >
-                    Product Category <span className="text-[#C6A15B]">*</span>
+                    Product Category <span className="text-[#85662B]">*</span>
                   </label>
                   <select
                     id="custom-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                   >
                     {COLLECTIONS.map((item) => (
                       <option key={item.id} value={item.id}>
@@ -203,7 +203,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                     id="custom-occasion"
                     value={occasion}
                     onChange={(e) => setOccasion(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                   >
                     {OCCASIONS.map((item) => (
                       <option key={item} value={item}>
@@ -225,7 +225,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                     type="date"
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                   htmlFor="custom-requirements"
                   className="block text-xs uppercase tracking-[0.14em] text-[#713D46] font-semibold mb-2"
                 >
-                  Customisation Requirements <span className="text-[#C6A15B]">*</span>
+                  Customisation Requirements <span className="text-[#85662B]">*</span>
                 </label>
                 <textarea
                   id="custom-requirements"
@@ -245,7 +245,7 @@ export function CustomOrderSection({ preselectedCategory }: CustomOrderSectionPr
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
                   placeholder="Share preferred colours, names/dates to include, whether you will send photos, or any design inspiration..."
-                  className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60]/60 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full px-4 py-3 bg-[#FFF9F5] border border-[#EADBD2] text-sm text-[#3B2328] placeholder:text-[#765B60] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                 />
                 <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#765B60]">
                   <span>No personal data is stored on this site — sent directly via WhatsApp.</span>

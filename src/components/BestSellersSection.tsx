@@ -15,7 +15,7 @@ export function BestSellersSection({ onSelectProduct, onNavigate }: BestSellersS
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#85662B] font-semibold">
               Most Loved Keepsakes
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">

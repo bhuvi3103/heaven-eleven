@@ -81,6 +81,7 @@ export function ProductDetailModal({
                 imageScaleClass={product.imageScaleClass}
                 imageFitClass={product.imageFitClass}
                 aspectClass="aspect-[4/5]"
+                sizes="(max-width: 640px) 92vw, 448px"
               />
             </div>
           </div>
@@ -89,7 +90,7 @@ export function ProductDetailModal({
           <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold">
                   {product.category}
                 </span>
                 <h2
@@ -150,7 +151,7 @@ export function ProductDetailModal({
                   value={customNote}
                   onChange={(e) => setCustomNote(e.target.value)}
                   placeholder="Share names, dates, colour tones, or occasion details..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F5] border border-[#EADBD2] text-[#3B2328] placeholder:text-[#765B60]/70 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F5] border border-[#EADBD2] text-[#3B2328] placeholder:text-[#765B60] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                 />
               </div>
             </div>

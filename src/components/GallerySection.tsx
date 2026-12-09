@@ -28,7 +28,7 @@ export function GallerySection({ onSelectProduct, onNavigate }: GallerySectionPr
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
             <div className="max-w-2xl">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#85662B] font-semibold">
                 Studio Showcase
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">
@@ -50,7 +50,7 @@ export function GallerySection({ onSelectProduct, onNavigate }: GallerySectionPr
               <a
                 href={getProductPath(item.id)}
                 onClick={(e) => handleItemClick(e, item)}
-                className="group relative block w-full text-left border border-[#EADBD2] bg-[#FFF9F5] p-3 hover:border-[#C6A15B] transition-all duration-300 hover:-translate-y-1 hover:shadow-md focus:outline-none"
+                className="group relative block w-full text-left border border-[#EADBD2] bg-[#FFF9F5] p-3 hover:border-[#C6A15B] transition-all duration-300 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus-visible:ring-offset-2"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#EADBD2]/25">
                   <PictureImage

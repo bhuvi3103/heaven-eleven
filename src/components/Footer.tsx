@@ -44,6 +44,7 @@ export function Footer({ onSelectCategory, onNavigate }: FooterProps) {
                   loading="lazy"
                   width={48}
                   height={48}
+                  sizes="48px"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -63,7 +64,7 @@ export function Footer({ onSelectCategory, onNavigate }: FooterProps) {
 
           {/* Collections Links */}
           <div className="md:col-span-3 space-y-3.5">
-            <h2 className="text-xs uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.18em] text-[#E3C68D] font-semibold">
   Explore &amp; Collections
 </h2>
            <div className="space-y-2 text-sm text-[#EADBD2]">
@@ -97,7 +98,7 @@ export function Footer({ onSelectCategory, onNavigate }: FooterProps) {
 
           {/* Direct Ordering & Social */}
           <div className="md:col-span-4 space-y-4">
-            <h2 className="text-xs uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.18em] text-[#E3C68D] font-semibold">
               Order &amp; Connect
             </h2>
             <p className="text-sm text-[#EADBD2] leading-relaxed">

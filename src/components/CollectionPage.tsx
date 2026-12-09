@@ -215,7 +215,7 @@ export function CollectionPage({
           {/* Pondicherry Editorial Overview */}
           <section className="py-14 sm:py-20 bg-[#F7D5D2]/20 border-t border-[#EADBD2]">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold">
                 Handmade Floral Gifts Pondicherry
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
@@ -262,7 +262,7 @@ export function CollectionPage({
           {/* Pipe Cleaner Flowers FAQs */}
           <section className="py-14 sm:py-20 bg-[#FFF9F5] border-t border-[#EADBD2]">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
                 Frequently asked questions
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328] mb-8">

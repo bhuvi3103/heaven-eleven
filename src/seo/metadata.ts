@@ -10,7 +10,9 @@ import {
   getCollectionPath,
   getProductById,
   getProductPath,
+  getWebpPath,
 } from '../data/products';
+import { IMAGE_MANIFEST } from '../data/imageManifest';
 
 export type ResolvedRoute =
   | { type: 'home'; pathname: '/' }
@@ -494,6 +496,28 @@ export function renderSeoHeadTags(seo: RouteSeoData): string {
     `<meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
     `<meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`
   );
+
+  if (seo.canonicalUrl === `${BRAND_CONFIG.siteUrl}/`) {
+    tags.push(
+      `<link rel="preload" as="image" type="image/webp" imagesrcset="/images/couple-keepsake-resin-plaque-320w.webp 320w, /images/couple-keepsake-resin-plaque-480w.webp 480w, /images/couple-keepsake-resin-plaque.webp 558w" imagesizes="(max-width: 640px) 44vw, 280px" fetchpriority="high" />`
+    );
+  } else if (seo.ogType === 'product' && seo.canonicalUrl) {
+    const productPath = seo.ogImage.replace(BRAND_CONFIG.siteUrl, '');
+    const webpPath = getWebpPath(productPath);
+    const meta = IMAGE_MANIFEST[productPath];
+    if (meta && webpPath !== productPath) {
+      const srcset = meta.widths
+        .map((w) =>
+          w === meta.width
+            ? `${webpPath} ${w}w`
+            : `${webpPath.replace(/\.webp$/i, `-${w}w.webp`)} ${w}w`
+        )
+        .join(', ');
+      tags.push(
+        `<link rel="preload" as="image" type="image/webp" imagesrcset="${escapeHtmlAttr(srcset)}" imagesizes="(max-width: 640px) 92vw, 512px" fetchpriority="high" />`
+      );
+    }
+  }
 
   for (const schema of seo.jsonLd) {
     tags.push(`<script type="application/ld+json" data-seo-ld="true">${escapeJsonLd(schema)}</script>`);

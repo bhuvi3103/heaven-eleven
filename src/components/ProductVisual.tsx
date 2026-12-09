@@ -10,6 +10,7 @@ interface ProductVisualProps {
   className?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
 }
 
 /**
@@ -25,6 +26,7 @@ export function ProductVisual({
   className = '',
   loading = 'lazy',
   fetchPriority = 'auto',
+  sizes,
 }: ProductVisualProps) {
   return (
     <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#EADBD2]/30 ${className}`}>
@@ -33,6 +35,7 @@ export function ProductVisual({
         alt={alt}
         loading={loading}
         fetchPriority={fetchPriority}
+        sizes={sizes}
         className={`w-full h-full ${imageFitClass} ${imagePosition} ${imageScaleClass} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
       />
     </div>

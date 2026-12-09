@@ -157,7 +157,7 @@ export function CustomisedGiftsPondicherryPage({
       <section id="gift-collection" className="py-14 sm:py-20 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
               The Heaven Eleven collection
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
@@ -187,7 +187,7 @@ export function CustomisedGiftsPondicherryPage({
       <section className="py-14 sm:py-20 bg-[#EADBD2]/30 border-y border-[#EADBD2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
               Browse by collection
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
@@ -220,7 +220,7 @@ export function CustomisedGiftsPondicherryPage({
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
               Gifts for every occasion
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
@@ -255,7 +255,7 @@ export function CustomisedGiftsPondicherryPage({
 
       <section className="py-14 sm:py-20 bg-[#EADBD2]/30 border-y border-[#EADBD2]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
             Simple online ordering
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328]">
@@ -295,7 +295,7 @@ export function CustomisedGiftsPondicherryPage({
 
       <section className="py-14 sm:py-20 bg-[#F7D5D2]/20 border-t border-[#EADBD2]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold mb-3">
             Frequently asked questions
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#3B2328] mb-8">

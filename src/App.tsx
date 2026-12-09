@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { ComponentType, Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -9,15 +9,47 @@ import { AboutSection } from './components/AboutSection';
 import { GallerySection } from './components/GallerySection';
 import { CustomOrderSection } from './components/CustomOrderSection';
 import { Footer } from './components/Footer';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { ChainSectionDivider, SpecialtyMarquee } from './components/BoutiqueGraphics';
-import { CollectionPage } from './components/CollectionPage';
-import { ResinArtPondicherryPage } from './components/ResinArtPondicherryPage';
-import { CustomisedGiftsPondicherryPage } from './components/CustomisedGiftsPondicherryPage';
-import { ProductPage } from './components/ProductPage';
-import { NotFoundPage } from './components/NotFoundPage';
+import type { CollectionPage as CollectionPageComponent } from './components/CollectionPage';
+import type { ResinArtPondicherryPage as ResinArtPondicherryPageComponent } from './components/ResinArtPondicherryPage';
+import type { CustomisedGiftsPondicherryPage as CustomisedGiftsPondicherryPageComponent } from './components/CustomisedGiftsPondicherryPage';
+import type { ProductPage as ProductPageComponent } from './components/ProductPage';
+import type { NotFoundPage as NotFoundPageComponent } from './components/NotFoundPage';
+import type { ProductDetailModal as ProductDetailModalComponent } from './components/ProductDetailModal';
 import { PRODUCTS, Product, ProductCategory, getCollectionPath } from './data/products';
 import { applyClientSeo, normalizePathname, resolveRoute } from './seo/metadata';
+
+const LazyCollectionPage = lazy(() =>
+  import('./components/CollectionPage').then((m) => ({ default: m.CollectionPage }))
+);
+const LazyResinArtPondicherryPage = lazy(() =>
+  import('./components/ResinArtPondicherryPage').then((m) => ({
+    default: m.ResinArtPondicherryPage,
+  }))
+);
+const LazyCustomisedGiftsPondicherryPage = lazy(() =>
+  import('./components/CustomisedGiftsPondicherryPage').then((m) => ({
+    default: m.CustomisedGiftsPondicherryPage,
+  }))
+);
+const LazyProductPage = lazy(() =>
+  import('./components/ProductPage').then((m) => ({ default: m.ProductPage }))
+);
+const LazyNotFoundPage = lazy(() =>
+  import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+const LazyProductDetailModal = lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
+);
+
+export interface SsrRouteComponents {
+  CollectionPage?: typeof CollectionPageComponent;
+  ResinArtPondicherryPage?: typeof ResinArtPondicherryPageComponent;
+  CustomisedGiftsPondicherryPage?: typeof CustomisedGiftsPondicherryPageComponent;
+  ProductPage?: typeof ProductPageComponent;
+  NotFoundPage?: typeof NotFoundPageComponent;
+  ProductDetailModal?: typeof ProductDetailModalComponent;
+}
 
 function getProductFromHash(): Product | null {
   if (typeof window === 'undefined') return null;
@@ -34,9 +66,30 @@ function getProductFromHash(): Product | null {
 
 interface AppProps {
   initialPath?: string;
+  ssrComponents?: SsrRouteComponents;
 }
 
-export function App({ initialPath }: AppProps) {
+export function App({ initialPath, ssrComponents }: AppProps) {
+  const CollectionView = (ssrComponents?.CollectionPage ?? LazyCollectionPage) as ComponentType<
+    Parameters<typeof CollectionPageComponent>[0]
+  >;
+  const ResinLandingView = (ssrComponents?.ResinArtPondicherryPage ??
+    LazyResinArtPondicherryPage) as ComponentType<
+    Parameters<typeof ResinArtPondicherryPageComponent>[0]
+  >;
+  const CustomGiftsLandingView = (ssrComponents?.CustomisedGiftsPondicherryPage ??
+    LazyCustomisedGiftsPondicherryPage) as ComponentType<
+    Parameters<typeof CustomisedGiftsPondicherryPageComponent>[0]
+  >;
+  const ProductView = (ssrComponents?.ProductPage ?? LazyProductPage) as ComponentType<
+    Parameters<typeof ProductPageComponent>[0]
+  >;
+  const NotFoundView = (ssrComponents?.NotFoundPage ?? LazyNotFoundPage) as ComponentType<
+    Parameters<typeof NotFoundPageComponent>[0]
+  >;
+  const ModalView = (ssrComponents?.ProductDetailModal ?? LazyProductDetailModal) as ComponentType<
+    Parameters<typeof ProductDetailModalComponent>[0]
+  >;
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (initialPath !== undefined) return normalizePathname(initialPath);
     if (typeof window !== 'undefined') return normalizePathname(window.location.pathname);
@@ -178,37 +231,49 @@ export function App({ initialPath }: AppProps) {
         )}
 
         {route.type === 'collection' && (
-          <CollectionPage
-            collection={route.collection}
-            onNavigate={navigate}
-            onSelectProduct={openProductDetail}
-          />
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#FFF9F5]" />}>
+            <CollectionView
+              collection={route.collection}
+              onNavigate={navigate}
+              onSelectProduct={openProductDetail}
+            />
+          </Suspense>
         )}
 
         {route.type === 'resin-art-pondicherry' && (
-          <ResinArtPondicherryPage
-            onNavigate={navigate}
-            onSelectProduct={openProductDetail}
-          />
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#FFF9F5]" />}>
+            <ResinLandingView
+              onNavigate={navigate}
+              onSelectProduct={openProductDetail}
+            />
+          </Suspense>
         )}
 
         {route.type === 'customised-gifts-pondicherry' && (
-          <CustomisedGiftsPondicherryPage
-            onNavigate={navigate}
-            onSelectProduct={openProductDetail}
-          />
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#FFF9F5]" />}>
+            <CustomGiftsLandingView
+              onNavigate={navigate}
+              onSelectProduct={openProductDetail}
+            />
+          </Suspense>
         )}
 
         {route.type === 'product' && (
-          <ProductPage
-            product={route.product}
-            collection={route.collection}
-            onNavigate={navigate}
-            onSelectProduct={openProductDetail}
-          />
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#FFF9F5]" />}>
+            <ProductView
+              product={route.product}
+              collection={route.collection}
+              onNavigate={navigate}
+              onSelectProduct={openProductDetail}
+            />
+          </Suspense>
         )}
 
-        {route.type === 'not-found' && <NotFoundPage onNavigate={navigate} />}
+        {route.type === 'not-found' && (
+          <Suspense fallback={<div className="min-h-[40vh] bg-[#FFF9F5]" />}>
+            <NotFoundView onNavigate={navigate} />
+          </Suspense>
+        )}
       </main>
 
       <Footer
@@ -216,11 +281,15 @@ export function App({ initialPath }: AppProps) {
         onNavigate={navigate}
       />
 
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={closeProductDetail}
-        onStartCustomOrder={navigateToCustomOrder}
-      />
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ModalView
+            product={selectedProduct}
+            onClose={closeProductDetail}
+            onStartCustomOrder={navigateToCustomOrder}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function ProductCard({ product, onSelectProduct, onNavigate }: ProductCar
       <a
         href={productPath}
         onClick={(e) => handleLinkClick(e, productPath)}
-        className="block w-full text-left p-3 pb-0 focus:outline-none"
+        className="block w-full text-left p-3 pb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus-visible:ring-inset"
         aria-label={`View ${product.name}`}
       >
         <ProductVisual
@@ -59,7 +59,7 @@ export function ProductCard({ product, onSelectProduct, onNavigate }: ProductCar
             <a
               href={collectionPath}
               onClick={(e) => handleLinkClick(e, collectionPath)}
-              className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold hover:text-[#713D46] transition-colors"
+              className="text-[10px] uppercase tracking-[0.18em] text-[#85662B] font-semibold hover:text-[#713D46] transition-colors"
             >
               {product.category}
             </a>

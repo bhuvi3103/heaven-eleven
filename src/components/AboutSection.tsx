@@ -21,14 +21,15 @@ export function AboutSection() {
               <CornerChainSwag position="bottom-right" />
 
               <GoldChainCircleWrap sizeClass="w-52 h-52 sm:w-60 sm:h-60">
-                <PictureImage
-                  src={BRAND_CONFIG.logoPath}
-                  alt="Official Heaven Eleven circular blush pink and champagne gold emblem"
-                  loading="lazy"
-                  width={240}
-                  height={240}
-                  className="w-full h-full object-cover"
-                />
+                  <PictureImage
+                    src={BRAND_CONFIG.logoPath}
+                    alt="Official Heaven Eleven circular blush pink and champagne gold emblem"
+                    loading="lazy"
+                    width={240}
+                    height={240}
+                    sizes="(max-width: 640px) 208px, 240px"
+                    className="w-full h-full object-cover"
+                  />
               </GoldChainCircleWrap>
 
               <p className="font-serif text-2xl text-[#713D46] mt-5 tracking-wide">
@@ -43,7 +44,7 @@ export function AboutSection() {
           {/* Honest Brand Introduction */}
           <Reveal delayMs={120} className="lg:col-span-7 space-y-6">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#85662B] font-semibold">
                 Our Story
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3B2328] mt-2">

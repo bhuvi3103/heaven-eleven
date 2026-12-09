@@ -89,6 +89,7 @@ export function HeroSection() {
                         fetchPriority="high"
                         width={558}
                         height={691}
+                        sizes="(max-width: 640px) 44vw, 280px"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -101,6 +102,7 @@ export function HeroSection() {
                         loading="eager"
                         width={747}
                         height={1000}
+                        sizes="(max-width: 640px) 44vw, 280px"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -117,6 +119,7 @@ export function HeroSection() {
                         loading="eager"
                         width={112}
                         height={112}
+                        sizes="(max-width: 640px) 96px, 112px"
                         className="w-full h-full object-cover"
                       />
                     </GoldChainCircleWrap>
@@ -133,6 +136,7 @@ export function HeroSection() {
                         loading="eager"
                         width={655}
                         height={798}
+                        sizes="(max-width: 640px) 30vw, 200px"
                         className="w-full h-full object-cover scale-[1.06]"
                       />
                     </div>
@@ -146,6 +150,7 @@ export function HeroSection() {
                         loading="eager"
                         width={747}
                         height={1000}
+                        sizes="(max-width: 640px) 30vw, 200px"
                         className="w-full h-full object-cover object-center"
                       />
                     </div>

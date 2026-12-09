@@ -23,7 +23,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   return (
     <section className="py-20 sm:py-28 bg-[#FFF9F5]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <p className="text-xs uppercase tracking-[0.22em] text-[#C6A15B] font-semibold">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#85662B] font-semibold">
           {BRAND_CONFIG.name} · 404
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#3B2328]">

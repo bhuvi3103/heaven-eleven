@@ -1,9 +1,24 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import App from './App';
+import App, { SsrRouteComponents } from './App';
+import { CollectionPage } from './components/CollectionPage';
+import { ResinArtPondicherryPage } from './components/ResinArtPondicherryPage';
+import { CustomisedGiftsPondicherryPage } from './components/CustomisedGiftsPondicherryPage';
+import { ProductPage } from './components/ProductPage';
+import { NotFoundPage } from './components/NotFoundPage';
+import { ProductDetailModal } from './components/ProductDetailModal';
 import { BRAND_CONFIG } from './config/brand';
 import { COLLECTIONS, PRODUCTS, getCollectionPath, getProductPath } from './data/products';
 import { getRouteSeo, renderSeoHeadTags } from './seo/metadata';
+
+const ssrComponents: SsrRouteComponents = {
+  CollectionPage,
+  ResinArtPondicherryPage,
+  CustomisedGiftsPondicherryPage,
+  ProductPage,
+  NotFoundPage,
+  ProductDetailModal,
+};
 
 export interface SitemapEntry {
   loc: string;
@@ -56,7 +71,7 @@ export function renderRoute(pathname: string): {
   const seo = getRouteSeo(pathname);
   const appHtml = renderToString(
     <StrictMode>
-      <App initialPath={pathname} />
+      <App initialPath={pathname} ssrComponents={ssrComponents} />
     </StrictMode>
   );
   const headTags = renderSeoHeadTags(seo);

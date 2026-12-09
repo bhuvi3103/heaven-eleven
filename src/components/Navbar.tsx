@@ -41,8 +41,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0 lg:shrink-0"
-            aria-label="Heaven Eleven Home"
+            className="flex items-center gap-2.5 sm:gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus-visible:ring-offset-2 rounded-sm min-w-0 lg:shrink-0"
           >
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#C6A15B]/60 bg-[#F7D5D2] shrink-0 transition-transform duration-300 group-hover:scale-[1.03]">
               <PictureImage
@@ -51,6 +50,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 loading="eager"
                 width={48}
                 height={48}
+                sizes="48px"
                 className="w-full h-full object-cover"
               />
             </div>

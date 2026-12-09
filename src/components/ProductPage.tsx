@@ -102,6 +102,7 @@ export function ProductPage({
                   aspectClass="aspect-[4/5]"
                   loading="eager"
                   fetchPriority="high"
+                  sizes="(max-width: 640px) 92vw, 512px"
                 />
               </div>
             </div>
@@ -112,7 +113,7 @@ export function ProductPage({
                 <a
                   href={getCollectionPath(collection.id)}
                   onClick={(e) => handleLinkClick(e, getCollectionPath(collection.id))}
-                  className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold hover:text-[#713D46]"
+                  className="text-[11px] uppercase tracking-[0.2em] text-[#85662B] font-semibold hover:text-[#713D46]"
                 >
                   {BRAND_CONFIG.name} · {product.category}
                 </a>
@@ -168,7 +169,7 @@ export function ProductPage({
                   value={customNote}
                   onChange={(e) => setCustomNote(e.target.value)}
                   placeholder="Share names, dates, colour tones, or occasion details..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F5] border border-[#EADBD2] text-[#3B2328] placeholder:text-[#765B60]/70 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F5] border border-[#EADBD2] text-[#3B2328] placeholder:text-[#765B60] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#85662B] focus:border-[#85662B]"
                 />
               </div>
 

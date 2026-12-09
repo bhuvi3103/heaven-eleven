@@ -1,60 +1,31 @@
 # Heaven Eleven
 
-> Heaven Eleven is a Pondicherry-based online customised gifting brand founded by Janani, offering personalised gifts, handmade creations, resin art and bouquets.
+> Heaven Eleven is a Pondicherry-based online customised gifting brand founded by Janani, offering personalised gifts, handmade resin art and jewellery, pipe cleaner floral creations, and bouquets with online WhatsApp enquiry and courier delivery.
 
-## Official Website
+## Key Links
 
-https://www.heaveneleven.in/
+- [Homepage](https://www.heaveneleven.in/): Official Heaven Eleven catalogue, collections, and custom order enquiry form.
+- [XML Sitemap](https://www.heaveneleven.in/sitemap.xml): Complete index of collection, landing, and product URLs.
+- [Resin Art in Pondicherry](https://www.heaveneleven.in/resin-art-pondicherry): Curated guide to customised resin art, jewellery, keychains, and frames.
+- [Customised Gifts in Pondicherry](https://www.heaveneleven.in/customised-gifts-pondicherry): Personalised gifting overview across occasions and collections.
 
-## About the Business
+## Product Collections
 
-Heaven Eleven is an online-only customised gifting business.
-Heaven Eleven was founded by Janani.
+- [Resin Art](https://www.heaveneleven.in/collections/resin-art): Ocean-wave plaques, coastal shell pieces, and curated resin keepsakes.
+- [Resin Chains](https://www.heaveneleven.in/collections/resin-chains): Pressed botanical pendants and lockets with gold-flake accents.
+- [Resin Keychains](https://www.heaveneleven.in/collections/resin-keychains): Custom alphabet initials and pressed floral resin keychains.
+- [Resin Bracelets](https://www.heaveneleven.in/collections/resin-bracelets): Handcrafted resin bracelets preserving pressed flowers and gold flakes.
+- [Resin Earrings](https://www.heaveneleven.in/collections/resin-earrings): Circular filigree resin drop earrings with pressed daisies, rose petals, and pearl or bead drops.
+- [Resin Frames](https://www.heaveneleven.in/collections/resin-frames): Preserved floral resin photo frames and tabletop keepsakes.
+- [Chocolate Bouquets](https://www.heaveneleven.in/collections/chocolate-bouquets): Ferrero Rocher and Dairy Milk bouquets styled with florals and satin ribbons.
+- [Handmade Bouquets](https://www.heaveneleven.in/collections/handmade-bouquets): Everlasting handcrafted blush rose and Polaroid memory bouquets.
+- [Pipe Cleaner Flowers](https://www.heaveneleven.in/pipe-cleaner-flowers-pondicherry): Handmade pipe cleaner flower bouquets, pastel accessories, and bow/cherry keychains.
+- [Customised Gifts](https://www.heaveneleven.in/collections/customised-gifts): Personalised couple photo plaques and milestone keepsakes.
 
-Customers can explore personalised gifting products and submit
-enquiries online. Orders are coordinated online and delivered
-through courier services.
+## Brand Identity & Ordering
 
-## Product Categories
-
-- Customised gifts
-- Handmade bouquets
-- Chocolate bouquets
-- Pipe cleaner flower bouquets and accessories
-- Resin art
-- Resin photo frames
-- Resin chains and pendants
-- Personalised resin keychains
-- Floral keepsakes
-
-## Collections
-
-- https://www.heaveneleven.in/collections/customised-gifts
-- https://www.heaveneleven.in/collections/resin-art
-- https://www.heaveneleven.in/collections/resin-chains
-- https://www.heaveneleven.in/collections/resin-keychains
-- https://www.heaveneleven.in/collections/resin-frames
-- https://www.heaveneleven.in/collections/chocolate-bouquets
-- https://www.heaveneleven.in/collections/handmade-bouquets
-- https://www.heaveneleven.in/pipe-cleaner-flowers-pondicherry
-
-## Ordering
-
-Customers can explore products and enquire about customisation
-and ordering through the official website.
-
-Orders are handled online, with courier delivery.
-
-## Business Identity
-
-Business name: Heaven Eleven
-Business category: Online customised gifting brand
-Founder: Janani
-Business model: Online-only
-Official website: https://www.heaveneleven.in/
-
-## Important Information
-
-Product availability, customisation options, prices and delivery
-details should be confirmed through Heaven Eleven's official
-website before placing an order.
+- **Brand Name:** Heaven Eleven
+- **Founder:** Janani
+- **Category:** Online customised gifting studio (Pondicherry, India)
+- **Website:** https://www.heaveneleven.in/
+- **Ordering:** Customers browse ready-stock and customisable designs online and confirm pricing, personalisation, availability, and courier delivery directly via WhatsApp (+91 99449 81323).
