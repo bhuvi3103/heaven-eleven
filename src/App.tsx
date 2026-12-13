@@ -18,6 +18,14 @@ import type { NotFoundPage as NotFoundPageComponent } from './components/NotFoun
 import type { ProductDetailModal as ProductDetailModalComponent } from './components/ProductDetailModal';
 import { PRODUCTS, Product, ProductCategory, getCollectionPath } from './data/products';
 import { applyClientSeo, normalizePathname, resolveRoute } from './seo/metadata';
+import { CHRISTMAS_EXPERIENCE_ENABLED } from './components/christmas/christmasConfig';
+import { setChristmasPromoClientReady } from './config/brand';
+
+const LazyChristmasExperience = lazy(() =>
+  import('./components/christmas/ChristmasExperience').then((m) => ({
+    default: m.ChristmasExperience,
+  }))
+);
 
 const LazyCollectionPage = lazy(() =>
   import('./components/CollectionPage').then((m) => ({ default: m.CollectionPage }))
@@ -102,8 +110,21 @@ export function App({ initialPath, ssrComponents }: AppProps) {
   );
   const [customOrderCategory, setCustomOrderCategory] =
     useState<ProductCategory>('Customised Gifts');
+  const [clientMounted, setClientMounted] = useState(false);
+  const [promoRefreshTick, setPromoRefreshTick] = useState(0);
 
   const route = resolveRoute(currentPath);
+
+  useEffect(() => {
+    setChristmasPromoClientReady(true);
+    setClientMounted(true);
+    setPromoRefreshTick((tick) => tick + 1);
+  }, []);
+
+  const handleChristmasPromoUnlocked = useCallback(() => {
+    setChristmasPromoClientReady(true);
+    setPromoRefreshTick((tick) => tick + 1);
+  }, []);
 
   useEffect(() => {
     applyClientSeo(currentPath);
@@ -194,7 +215,11 @@ export function App({ initialPath, ssrComponents }: AppProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F5] text-[#3B2328]">
+    <div
+      className="min-h-screen flex flex-col bg-[#FFF9F5] text-[#3B2328]"
+      data-ssr-path={route.pathname}
+      data-promo-tick={promoRefreshTick}
+    >
       <AnnouncementBar />
       <Navbar onNavigate={navigate} />
 
@@ -287,6 +312,21 @@ export function App({ initialPath, ssrComponents }: AppProps) {
             product={selectedProduct}
             onClose={closeProductDetail}
             onStartCustomOrder={navigateToCustomOrder}
+          />
+        </Suspense>
+      )}
+
+      {CHRISTMAS_EXPERIENCE_ENABLED && clientMounted && (
+        <Suspense fallback={null}>
+          <LazyChristmasExperience
+            onPromoUnlocked={handleChristmasPromoUnlocked}
+            activeProductContext={
+              selectedProduct
+                ? { productName: selectedProduct.name, category: selectedProduct.category }
+                : route.type === 'product'
+                  ? { productName: route.product.name, category: route.product.category }
+                  : undefined
+            }
           />
         </Suspense>
       )}

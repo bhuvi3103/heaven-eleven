@@ -1,0 +1,205 @@
+/* Isolated Christmas 2026 Styles & GPU-Composited Animations */
+
+@keyframes xmasFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes xmasBellSwing {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes xmasBellSwingSlow {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes xmasStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes xmasSnowDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(24px, 102vh, 0) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+/* Smooth left-to-right entrance starting completely outside left edge and exiting right edge */
+@keyframes xmasSleighCrossX {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  100% {
+    transform: translate3d(105vw, 0, 0);
+  }
+}
+
+/* Gentle continuous sine-wave vertical path while flying horizontally */
+@keyframes xmasSleighSineY {
+  0% {
+    transform: translate3d(0, 4px, 0) rotate(-1deg);
+  }
+  25% {
+    transform: translate3d(0, -14px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(1.5deg);
+  }
+  75% {
+    transform: translate3d(0, -14px, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(0, 6px, 0) rotate(0.5deg);
+  }
+}
+
+@keyframes xmasGiftDropCenter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -10px, 0) scale(0.45) rotate(-12deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 38px, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes xmasSparkleTrail {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes xmasGiftIdleBounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.02);
+  }
+}
+
+@keyframes xmasParticleBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), var(--ty, -60px), 0) scale(1.25);
+  }
+}
+
+.xmas-fade-in {
+  animation: xmasFadeIn 0.8s ease-out forwards;
+}
+
+.xmas-bell-swing {
+  transform-origin: top center;
+  animation: xmasBellSwing 4.2s ease-in-out infinite;
+}
+
+.xmas-bell-swing-alt {
+  transform-origin: top center;
+  animation: xmasBellSwingSlow 4.8s ease-in-out infinite;
+}
+
+.xmas-star-twinkle {
+  transform-origin: center;
+  animation: xmasStarTwinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-snowflake {
+  animation: xmasSnowDrift var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.xmas-sleigh-cross-x {
+  animation: xmasSleighCrossX 7.2s cubic-bezier(0.28, 0.04, 0.72, 0.96) forwards;
+  will-change: transform;
+}
+
+.xmas-sleigh-sine-y {
+  animation: xmasSleighSineY 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.xmas-gift-drop-center {
+  animation: xmasGiftDropCenter 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.xmas-sparkle {
+  transform-origin: center;
+  animation: xmasSparkleTrail 1.8s ease-in-out infinite;
+}
+
+.xmas-gift-idle {
+  animation: xmasGiftIdleBounce 2.6s ease-in-out infinite;
+}
+
+.xmas-particle-burst {
+  animation: xmasParticleBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bell-swing,
+  .xmas-bell-swing-alt,
+  .xmas-star-twinkle,
+  .xmas-snowflake,
+  .xmas-sleigh-cross-x,
+  .xmas-sleigh-sine-y,
+  .xmas-gift-drop-center,
+  .xmas-sparkle,
+  .xmas-gift-idle {
+    animation: none !important;
+  }
+
+  .xmas-snowflake {
+    display: none;
+  }
+}

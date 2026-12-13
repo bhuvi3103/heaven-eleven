@@ -1,3 +1,9 @@
+import {
+  CHRISTMAS_EXPERIENCE_ENABLED,
+  CHRISTMAS_PROMO_CODE,
+  CHRISTMAS_STORAGE_KEYS,
+} from '../components/christmas/christmasConfig';
+
 /**
  * Central Brand & WhatsApp Ordering Configuration for Heaven Eleven.
  *
@@ -75,10 +81,68 @@ export function buildWhatsAppUrl(message: string): string {
   if (!/^\d{7,15}$/.test(digitsOnly)) {
     throw new Error('Invalid WhatsApp Business phone configuration.');
   }
-  const safeMessage = sanitizeUserInput(message, INPUT_LIMITS.whatsappMessage, {
+  const promoSuffix =
+    isChristmasPromoActive() && !message.includes(CHRISTMAS_PROMO_CODE)
+      ? `\n\nChristmas Promo Code: ${CHRISTMAS_PROMO_CODE} (5% OFF Christmas surprise)`
+      : '';
+  const safeMessage = sanitizeUserInput(`${message}${promoSuffix}`, INPUT_LIMITS.whatsappMessage, {
     allowNewlines: true,
   });
   return `https://wa.me/${digitsOnly}?text=${encodeURIComponent(safeMessage)}`;
+}
+
+let christmasPromoClientReady = false;
+
+/**
+ * Enables client-side promo code propagation strictly after React hydration
+ * so SSR HTML and initial client hydration stay 100% identical (zero React #418).
+ */
+export function setChristmasPromoClientReady(ready: boolean): void {
+  christmasPromoClientReady = ready;
+}
+
+/**
+ * Returns true on the client after hydration when the Christmas 2026 promo code
+ * has been unlocked during the current browser session. Always false during SSR.
+ */
+export function isChristmasPromoActive(): boolean {
+  if (!CHRISTMAS_EXPERIENCE_ENABLED || !christmasPromoClientReady || typeof window === 'undefined') {
+    return false;
+  }
+  try {
+    return window.sessionStorage.getItem(CHRISTMAS_STORAGE_KEYS.unlockedOffer) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Generates a pre-filled WhatsApp ordering URL for the Christmas 2026 surprise offer.
+ */
+export function buildChristmasOrderWhatsAppUrl(productContext?: {
+  productName: string;
+  category: string;
+}): string {
+  const lines = [
+    `Hello Heaven Eleven! I received your Christmas surprise and would like to place an order.`,
+    ``,
+  ];
+
+  if (productContext) {
+    lines.push(
+      `• Product: ${sanitizeUserInput(productContext.productName, 120)}`,
+      `• Category: ${sanitizeUserInput(productContext.category, 60)}`
+    );
+  }
+
+  lines.push(
+    `Christmas Promo Code: ${CHRISTMAS_PROMO_CODE}`,
+    `Discount: 5% (to be applied on order confirmation)`,
+    ``,
+    `Please help me with my order.`
+  );
+
+  return buildWhatsAppUrl(lines.join('\n'));
 }
 
 /**
@@ -106,6 +170,10 @@ export function buildProductWhatsAppUrl(params: {
     lines.push(`• Customisation / Enquiry: ${safeNote}`);
   } else {
     lines.push(`• Enquiry: Please share pricing, customisation options, and availability.`);
+  }
+
+  if (isChristmasPromoActive()) {
+    lines.push(`• Christmas Promo Code: ${CHRISTMAS_PROMO_CODE} (5% OFF Christmas surprise)`);
   }
 
   return buildWhatsAppUrl(lines.join('\n'));
@@ -141,6 +209,10 @@ export function buildCustomOrderWhatsAppUrl(params: {
     `• Preferred Delivery Date: ${safeDate}`,
     `• Customisation Requirements: ${safeRequirements}`,
   ];
+
+  if (isChristmasPromoActive()) {
+    lines.push(`• Christmas Promo Code: ${CHRISTMAS_PROMO_CODE} (5% OFF Christmas surprise)`);
+  }
 
   const message = lines.join('\n');
   return {

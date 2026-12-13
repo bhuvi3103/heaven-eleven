@@ -42,8 +42,11 @@ async function preloadInitialRouteComponents(): Promise<SsrRouteComponents | und
 
 async function mountApp() {
   const rootEl = document.getElementById('root')!;
-  const isSsr = rootEl.hasChildNodes();
-  const ssrComponents = isSsr ? await preloadInitialRouteComponents() : undefined;
+  const ssrChild = rootEl.firstElementChild;
+  const ssrPath = ssrChild?.getAttribute('data-ssr-path');
+  const currentPath = normalizePathname(window.location.pathname);
+  const canHydrate = Boolean(ssrChild && ssrPath === currentPath);
+  const ssrComponents = canHydrate ? await preloadInitialRouteComponents() : undefined;
 
   const app = (
     <StrictMode>
@@ -51,7 +54,7 @@ async function mountApp() {
     </StrictMode>
   );
 
-  if (isSsr) {
+  if (canHydrate) {
     hydrateRoot(rootEl, app);
   } else {
     createRoot(rootEl).render(app);
